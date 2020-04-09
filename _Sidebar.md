@@ -1,4 +1,4 @@
-# Useful Links 
+# Quick Navigation
 
 :computer: **Computers and Operating Systems**
 - Windows
@@ -27,6 +27,7 @@
 - Android
 - Atmel/AVR
 
+# Helpful Links 
 :bookmark_tabs: **Useful links to help edit this page** 
 - [Github Wiki Page](https://help.github.com/en/github/building-a-strong-community/adding-or-editing-wiki-pages)
 - [Mardown Cheatsheet](https://www.markdownguide.org/cheat-sheet/)
