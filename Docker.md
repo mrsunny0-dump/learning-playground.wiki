@@ -19,3 +19,71 @@ docker inspect --format='{{.Name}} {{range .NetworkSettings.Networks}}{{.IPAddre
 - use the inspect command, under `config` section to see which variables were set in the container, after the fact.
 
 Every docker container gets a IP assignment, internal IP, and open by docker host
+
+
+cmd versus entrypoint
+
+when you need the dockerfile to run something, you can have 
+
+CMD ["command" "arg"] 
+
+which is equivalent to 
+
+docker run image command arg
+
+However, if you want to modify the arg at call time
+
+docker run image <user defined argument>
+
+Then you can run
+
+ENTRYPOINT ["command"]
+
+`docker run image arg` which is equivalen to `docker run image command (appended) arg`
+
+If you want a default argument, then combine ENTRYPOINT and CMD
+
+ENTRYPOINT ["command"]
+
+CMD ["arg"]
+
+which is equivalent to docker run image ENTRYPOINT CMD
+or docker run image ENTRYPOINT <arg> which will override CMD
+
+If you want to modify the command of entrypoint, then run
+
+docker run --entrypoint NEWCOMMAND image ARG
+
+
+Docker run default = 172.X.X.X -> bridge network
+Docker un --network=host -> one shared network
+
+## IP
+1. Internal IP
+172.17.X.X - network isolation
+
+2. External IP
+Port mapping
+`-network=host` - cannot use multiple web containers in on the same host on the same port, as the port is common on the host network.
+
+Creating own intenral network
+
+`docker network create --driver bridge --subnet 182.18.10.2/16 image`
+
+docker inspect of the ID or name of the container, there is a section on network settings
+
+Docker has an internal DNS server to differentiate container names and its IP address 
+
+DNS Server 127.0.0.11
+
+## Creating volumes
+docker volume create data_volume
+
+docker run -v data_volume:/var/opt/location image
+
+volume and bind mount
+
+volume -> creating volume on docker 
+mount a direcotyr
+
+`--mount type=bind,source=/src/path,target=/dst/path image`

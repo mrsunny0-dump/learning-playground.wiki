@@ -1,31 +1,32 @@
 # Quick Navigation
 
 :computer: **Computers and Operating Systems**
-- Windows
-- Linux
-- MacOS 
+- [Windows](ComputerWin.md)
+- [Linux](ComputerLnx.md)
+- [MacOS](ComputerMac.md) 
 
 :chart_with_upwards_trend: **Coding**
-- Python
-- GO
-- Unix/bash scripting
+- [Python](Python.md)
+- [GO](Go.md)
+- [Unix/bash scripting](UnixBash.md)
 
 :art: **Front-End Development**
 - HTML/CSS
-- Markup
-- Yeoman
+- [Markup](Markup.md)
+- [LaTeX](LaTeX.md)
 
 :rocket: **DevOps**
-- Git
-- Docker
-- AWS
+- [Git](Git.md)
+- [Docker](Docker.md)
+- [Generators](Generators.md)
+- [AWS](__)
 
 :floppy_disk: **Hardware**
-- Eagle PCB
-- Fusion360
-- Rhino/Grasshopper
-- Android
-- Atmel/AVR
+- [Eagle PCB]()
+- [Fusion360]()
+- [Rhino/Grasshopper](Rhino3D.md)
+- [Android](AndroidOS.md)
+- [Atmel/AVR]()
 
 # Helpful Links 
 :bookmark_tabs: **Useful links to help edit this page** 
