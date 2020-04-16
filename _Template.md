@@ -1,11 +1,25 @@
-# NAME
+# Name - Header 1
 
-## Installation
+<!-- -------------------------------------------------------- -->
+<!-- Header 2 -->
+<!-- -------------------------------------------------------- -->
+## Header 2
 
-## Notes
+<!-- ----------------- -->
+<!-- Header 3 -->
+<!-- ----------------- -->
+### Header 3
 
-### 1
- 
-### 2
+<!-- Header 4 -->
+#### Header 4
 
-### 3
+**Almost looks like bold**
+
+##### Header 5
+
+feaoh
+
+###### Header 6, almost like footnotes
+
+> This is a wuote <br>
+> this is another quote
