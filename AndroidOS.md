@@ -1,20 +1,24 @@
 # Android OS 
 
+android packages: https://android-arsenal.com/tag/40
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
-## Programming
+## Programming :white_check_mark:
 
 <!-- -------- -->
 <!-- Emulator -->
 <!-- -------- -->
-### Emulator
-1. Set up AVD
+### Emulator :white_check_mark:
+[Documentation](https://developer.android.com/studio/run/emulator)
+- Install emulator manager on the SKD manager
+- Install emulator using the AVD manager
 
 <!-- ------- -->
 <!-- Android -->
 <!-- ------- -->
-### Android
+### Android Debugging :white_check_mark:
 1. Settings
 2. About phone (all the way at the bottom)
 3. Build number, tap 7 times
@@ -23,86 +27,256 @@
     - No sleep
 
 <!-- -------------------------------------------------------- -->
-<!-- HARDWARE -->
+<!-- PERMISSIONS -->
 <!-- -------------------------------------------------------- -->
-## Hardware
+## Permission settings :white_check_mark:
 
-<!-- ----------- -->
-<!-- Permissions -->
-<!-- ----------- -->
-### Permission settings
-```java
-int rqCode = 1001;
-ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, rqCode); //Any number
+### Manifest :white_check_mark:
+
+| Normal                                 | Dangerous                |
+|----------------------------------------|--------------------------|
+| `ACCESS_LOCATION_EXTRA_COMMANDS`       | `READ_CALENDAR`          |
+| `ACCESS_NETWORK_STATE`                 | `WRITE_CALENDAR`         |
+| `ACCESS_NOTIFICATION_POLICY`           | `CAMERA`                 |
+| `ACCESS_WIFI_STATE`                    | `READ_CONTACTS`          |
+| `BLUETOOTH`                            | `WRITE_CONTACTS`         |
+| `BLUETOOTH_ADMIN`                      | `GET_ACCOUNTS`           |
+| `BROADCAST_STICKY`                     | `ACCESS_FINE_LOCATION`   |
+| `CHANGE_NETWORK_STATE`                 | `ACCESS_COARSE_LOCATION` |
+| `CHANGE_WIFI_MULTICAST_STATE`          | `RECORD_AUDIO`           |
+| `CHANGE_WIFI_STATE`                    | `READ_PHONE_STATE`       |
+| `DISABLE_KEYGUARD`                     | `READ_PHONE_NUMBERS`     |
+| `EXPAND_STATUS_BAR`                    | `CALL_PHONE`             |
+| `GET_PACKAGE_SIZE`                     | `ANSWER_PHONE_CALLS`     |
+| `INSTALL_SHORTCUT`                     | `READ_CALL_LOG`          |
+| `INTERNET`                             | `WRITE_CALL_LOG`         |
+| `KILL_BACKGROUND_PROCESSES`            | `ADD_VOICEMAIL`          |
+| `MODIFY_AUDIO_SETTINGS`                | `USE_SIP`                |
+| `NFC`                                  | `PROCESS_OUTGOING_CALLS` |
+| `READ_SYNC_SETTINGS`                   | `BODY_SENSORS`           |
+| `READ_SYNC_STATS`                      | `SEND_SMS`               |
+| `RECEIVE_BOOT_COMPLETED`               | `RECEIVE_SMS`            |
+| `REORDER_TASKS`                        | `READ_SMS`               |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | `RECEIVE_WAP_PUSH`       |
+| `REQUEST_INSTALL_PACKAGES`             | `RECEIVE_MMS`            |
+| `SET_ALARM`                            | `READ_EXTERNAL_STORAGE`  |
+| `SET_TIME_ZONE`                        | `WRITE_EXTERNAL_STORAGE` |
+| `SET_WALLPAPER`                        |                          |
+| `SET_WALLPAPER_HINTS`                  |                          |
+| `TRANSMIT_IR`                          |                          |
+| `UNINSTALL_SHORTCUT`                   |                          |
+| `USE_FINGERPRINT`                      |                          |
+| `VIBRATE`                              |                          |
+| `WAKE_LOCK`                            |                          |
+| `WRITE_SYNC_SETTINGS`                  |                          |
+
+Example permission manifest `manifests > AndroidManifest.xml`
+
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.BLUETOOTH"/>
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 ```
+
+### Activity Class :white_check_mark:
+
+Creating a list of permissions to request
+```java
+String permissionList[] = {
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.INTERNET,
+        Manifest.permission.BLUETOOTH,
+        Manifest.permission.BLUETOOTH_ADMIN,
+        Manifest.permission.READ_EXTERNAL_STORAGE,
+};
+```
+
+General permission function
+```java
+ActivityCompat.requestPermissions(this, 
+    new String[]{
+        Manifest.permission.ACCESS_FINE_LOCATION, 
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        ...
+        permissionList[N]
+    }, 
+    requestCode); // request code can be any number, used in request permissio callback
+```
+
+Check to see if permission has already been granted. Note that there are several options
+
+- The permissions can be requested all in one go, meaning this if statement needs to catch all possible boolean statements
+- Permissiosn are done in a for loop (e.g. `for (String permission : permissionList) ...`); however, each loop needs its own `requestCode` that needs to be tracked
+- Call when appropriate, and keep track of `requestCode`
+
+```java
+if (checkSelfPermission(Manifest.permission.<PERMISSION>) != PackageManager.PERMISSION_GRANTED) {
+    // request permission from ^above code
+} else {
+    // action if permission has already been granted
+}
+```
+
+Create callback to handle permission when asked, several optiosn to handle.
+
+- Multiple requests came in with one request code, therefore create a `switch/case` statement to handle the events individually
+- Use if statements to handle request one at a time, meaning that `String[] permissions` and `int[] grantResults` have a length of 1
 
 ```java
 @Override
-// grantResults is the same length as new String[] in the second argument in ActivityCompat.requestPermissions
 public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
     // check specific requests
     if (requestCode == rqCode) {
         if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, locationListener);
-            }
+            // perform action, 
+            // store permission OK to global variable, 
+            // or call callback when approved
         }
+    }
+
+    // OR
+
+    // check by case
+    switch (requestCode) {
+        case 0:
+            // handle permission associated to request code 0
+            break;
+        case 1:
+            // handle permission associated to request code 0
+            break;
+        // ...
     }
 
 }
 ```
 
-
-<!-- -------- -->
-<!-- Internet -->
-<!-- -------- -->
-### Internet
-in manifest
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" /> 
-```
-
-```java
-// create download async class
-public class DownloadFileFromURI extends AsyncTask<String, Void, String> {
-    @Override
-    protected String doInBackground(String... strings) {
-        String response = "";
-        try {
-            // open URL connection
-            URL url = new URL(strings[0]);
-            HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
-            InputStream inputStream = connection.getInputStream();
-            InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-            
-            // read character by character
-            int data = inputStreamReader.read();
-            while (data != -1) {
-                response += (char) data;
-                inputStreamReader.read();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return response;
-    }
-}
-
-// on request
-DownloadFileFromURI downloadFileFromURI = new DownloadFileFromURI();
-String latestIndex = downloadFileFromURI.execute(latestURI).get();
-```
+<!-- -------------------------------------------------------- -->
+<!-- HARDWARE -->
+<!-- -------------------------------------------------------- -->
+## Hardware
 
 <!-- --- -->
 <!-- GPS -->
 <!-- --- -->
-### GPS
+### GPS :white_check_mark:
 
-GPS_PROVIDER
-NETWORK_PROVIDER for GPS
+**Getting started**
+- Request an API key
+  - https://console.cloud.google.com/google/maps-apis/overview
+  - `APIs & Services > Credentials`
+  - `APIs` sidebar
+  - Click on Maps SDK for Android 
+  - Go to `Credentials` top tab
+  - Copy and past credential
+- For playground and sandboxing applications. On the same page where the credential key is found, go to: 
+  - Application restrictions= None
+  - API restrictions = None
+
+In the app
+- Request for `ACCESS_FINE_LOCATION` permission
+- Or use the default Map Activity for a template (permission should already be stated in manifest)
+- Add the Maps API key to `google_maps_api.xml`
+
+**Permission**
+```xml
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+**Setting Up Location Managers**
+```java
+// update current location
+locationManager = (LocationManager) this.getSystemService(Context.LOCATION_SERVICE);
+locationListener = new LocationListener() {
+    @Override
+    public void onLocationChanged(Location location) {
+        // mMap.clear();
+        LatLng userLocation = new LatLng(location.getLatitude(), location.getLongitude());
+        mMap.addMarker(new MarkerOptions().position(userLocation).title("Your current location"));
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(userLocation, 12));
+    }
+
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) {}
+
+    @Override
+    public void onProviderEnabled(String provider) {}
+    
+    @Override
+    public void onProviderDisabled(String provider) {}
+};
+```
+
+**Listen to position changes**
+
+Note, both `GPS_PROVIDER` and `NETWORK_PROVIDER` must be enabled 
+```java
+// both GPS and NETWORK providers are needed to listen on
+// frequency is every 0 seconds and 0 distance
+locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, locationListener);
+locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 0, 0, locationListener);
+```
+
+**Managing clicks and response**
+```java
+// set up onMap long click listener to get positions
+mMap.setOnMapLongClickListener(new GoogleMap.OnMapLongClickListener() {
+    @Override
+    public void onMapLongClick(LatLng latLng) {
+        // play default sound
+        audioManager.playSoundEffect(SoundEffectConstants.CLICK);
+
+        // store data
+        arrayList.add(latLng);
+
+        // put new marker
+        mMap.addMarker(new MarkerOptions().position(latLng).title("new location")
+            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_YELLOW)));
+    }
+});
+```
+
+**GeoEncoder**
+
+Get specific location from longitude and latitude
+```java
+// get more data from geoencoder
+Geocoder geocoder = new Geocoder(getApplicationContext(), Locale.getDefault());
+try {
+    // limit to 1 address
+    List<Address> listAddresses = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1);
+
+    // get geocoder information
+    if (listAddresses != null && listAddresses.size() > 0) {
+        Log.i("Geolocation", listAddresses.get(0).toString());
+        String address = "";
+        if (listAddresses.get(0).getAdminArea() != null) {
+            address += listAddresses.get(0).getAdminArea() + " ";
+        }
+        if (listAddresses.get(0).getLocality() != null) {
+            address += listAddresses.get(0).getLocality() + " ";
+        }
+        if (listAddresses.get(0).getThoroughfare() != null) {
+            address += listAddresses.get(0).getThoroughfare() + " ";
+        }
+        if (listAddresses.get(0).getPostalCode() != null) {
+            address += listAddresses.get(0).getPostalCode() + " ";
+        }
+    }
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
+
+An example would look like this
+```
+Address[addressLines=[0:"185 St Marks Ave, Brooklyn, NY 11238, USA"],feature=185,admin=New York,sub-admin=Kings County,locality=null,thoroughfare=Saint Marks Avenue,postalCode=11238,countryCode=US,countryName=United States,hasLatitude=true,latitude=40.679071,hasLongitude=true,longitude=-73.9698219,phone=null,url=null,extras=null]
+```
 
 <!-- --------- -->
 <!-- Bluetooth -->
@@ -193,7 +367,25 @@ private final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
 
 **Connecting To A Device**
 ```java
+fffe
+```
 
+**Notification permission**
+```java
+protected static final UUID CHARACTERISTIC_UPDATE_NOTIFICATION_DESCRIPTOR_UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb");
+
+public boolean setCharacteristicNotification(BluetoothDevice device, UUID serviceUuid, UUID characteristicUuid,
+        boolean enable) {
+    if (IS_DEBUG)
+        Log.d(TAG, "setCharacteristicNotification(device=" + device.getName() + device.getAddress() + ", UUID="
+                + characteristicUuid + ", enable=" + enable + " )");
+    BluetoothGatt gatt = mGattInstances.get(device.getAddress()); //I just hold the gatt instances I got from connect in this HashMap
+    BluetoothGattCharacteristic characteristic = gatt.getService(serviceUuid).getCharacteristic(characteristicUuid);
+    gatt.setCharacteristicNotification(characteristic, enable);
+    BluetoothGattDescriptor descriptor = characteristic.getDescriptor(CHARACTERISTIC_UPDATE_NOTIFICATION_DESCRIPTOR_UUID);
+    descriptor.setValue(enable ? BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE : new byte[] { 0x00, 0x00 });
+    return gatt.writeDescriptor(descriptor); //descriptor write operation successfully started? 
+}
 ```
 
 <!-- ----------- -->
@@ -216,14 +408,28 @@ Overview of data management options: https://stackoverflow.com/questions/4878159
 <!-- ------- -->
 <!-- Intents -->
 <!-- ------- -->
-### Intents
+### Static Methods :white_check_mark:
+
+Warning, this is not a recommended method to pass data between ativities. Variables or classes ([singletons](https://stackoverflow.com/questions/16517702/singleton-in-android)) are declared as static and can be accessed from the Activity class itself. Data persists when going between activities.
+
+`MainActivity.java`
+```java
+public static ArrayList<string> arrayList = new ArrayList<>();
+```
+
+`SecondActivity.java`
+```java
+String sharedValue = MainActivity.arrayList.get(0);
+```
+
+### Intents :white_check_mark:
+
+**Transition between activities**
 
 Sending an intent
 ```java
 Intent intent = new Intent(getApplicationContext(), SecondActivity.class);
 intent.putExtra(name, value);
-
-// sending an intent
 startActivity(intent)
 ```
 
@@ -234,7 +440,9 @@ String string = intent.getStringExtra(name);
 Int int = intent.getIntExtra(name, defaultValue);
 ```
 
-Sending an intent for a result
+**Sending an intent for a result**
+
+Sending an intent
 ```java
 startActivityForResult(intent, code);
 
@@ -255,6 +463,23 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 }  
 ```
 
+Returning intent with result code
+```java
+Intent intent = new Intent(this, FirstActivity.class);
+setResult(RESULT_OK, intent);
+```
+
+
+**Intent filters**
+```java
+```
+
+**Intent flags**
+```java
+intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK | 
+                Intent.FLAG_ACTIVITY_NEW_TASK);
+```
 <!-- ------------------ -->
 <!-- Shared Preferences -->
 <!-- ------------------ -->
@@ -420,13 +645,12 @@ score.saveInBackground(new SaveCallback() {
 
 **Query DB**
 ```java
-ParseQuery<ParseObject> query = ParseQuery.getQuery("Score");
-
 // can set multiple query initial conditions
 // query.whereEqualTo(<field>, x)
 // query.whereNotEqualTo(<field>, x)
 // query.orderByAscending(<field)>)
 // query.setLimit(20);
+ParseQuery<ParseObject> query = ParseQuery.getQuery("Score");
 
 
 query.getInBackground("K9Js2FKYGh", new GetCallback<ParseObject>() {
@@ -595,6 +819,161 @@ object.saveInBackground(new SaveCallback() {
 <!-- -------- -->
 ### Firebase
 
+**Setting up** <br>
+[Documentation](https://firebase.google.com/docs/android/setup)
+- Go to android project view
+- Download and add `google-services.json`
+
+
+Gradle files `build.gradle (app)`
+```xml
+dependencies {
+    ...
+
+    // firebase standard
+    implementation 'com.google.firebase:firebase-analytics:17.2.2'
+
+    // authentication
+    implementation 'com.google.firebase:firebase-auth:19.3.0'
+
+    // storage
+    implementation 'com.google.firebase:firebase-storage:19.1.1'
+
+    // database
+    implementation 'com.google.firebase:firebase-database:19.2.1'
+
+}
+```
+
+
+**Authentication** <br>
+[Documentation](https://firebase.google.com/docs/auth)
+
+```java
+// initialize
+private FirebaseAuth mAuth;
+mAuth = FirebaseAuth.getInstance();
+
+// check to see if there exist an already login'd user
+if (mAuth.getCurrentUser() != null) {
+    logIn();
+}
+```
+
+Login
+```java
+// check if we can log in the user
+mAuth.signInWithEmailAndPassword(email, password)
+        .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+                // login
+                if (task.isSuccessful()) {
+                    // do something
+                } else {
+                    Log.i("SigningUp", "Failed to sign in existing user");
+                }
+            }
+        });
+```
+
+Signup
+```java
+// setup database (if needed)
+FirebaseDatabase database = FirebaseDatabase.getInstance();
+
+// create new user if not login'ed
+mAuth.createUserWithEmailAndPassword(email, password)
+        .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+                if (task.isSuccessful()) {
+                    // do something
+
+                    // such as loading into a database
+                    database.getReference("users")
+                            .child(task.getResult().getUser().getUid())
+                            .child("email")
+                                .setValue(task.getResult().getUser().getEmail());
+                    return;
+                } else {
+                    Log.i("CreatingUser", "Failed to create new user");
+                }
+            }
+        });
+```
+
+**Storage**
+
+Saving assets
+```java
+FirebaseStorage storage = FirebaseStorage.getInstance();
+StorageReference storageReference = storage.getReference(); // store in root directory
+StorageReference store = storageReference.child("folder").child("file.text");
+UploadTask uploadTask = store.putBytes(data);
+```
+
+Set callback on upload completion
+```java
+// upload callbacks
+uploadTask.addOnFailureListener(new OnFailureListener() {
+    @Override
+    public void onFailure(@NonNull Exception e) {
+        Toast.makeText(getApplicationContext(), "Upload failed", Toast.LENGTH_SHORT).show();
+    }
+}).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+    @Override
+    public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+        Toast.makeText(getApplicationContext(), "Upload succeeded", Toast.LENGTH_SHORT).show();
+
+        // log URL of storage location
+        String url = taskSnapshot.getUploadSessionUri().toString();
+        Log.i("URL", url);
+    }
+});
+```
+
+Delete storage file
+```java
+FirebaseStorage.getInstance().getReference().child("folder").child("file.text").delete();
+```
+
+**Database** (realtime) 
+
+Store values
+```java
+FirebaseDatabase database = FirebaseDatabase.getInstance();
+database.getReference("users")
+        .child("first child")
+        .child("secocnd child")
+        .setValue("contents");
+```
+
+Set callback on database change
+```java
+// create database listener
+database.getReference("users").addChildEventListener(new ChildEventListener() {
+    @Override
+    public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {}
+   
+    @Override
+    public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {}
+   
+    @Override
+    public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {}
+   
+    @Override
+    public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {}
+   
+    @Override
+    public void onCancelled(@NonNull DatabaseError databaseError) {}});
+```
+
+Deleting data
+```java
+FirebaseDatabase.getInstance().getReference("users").child("first child").removeValue();
+```
+
 <!-- --- -->
 <!-- AWS -->
 <!-- --- -->
@@ -608,7 +987,7 @@ object.saveInBackground(new SaveCallback() {
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
-### ArrayList
+### Arrays & Lists
 
 **Getter/Setters**
 ```java
@@ -634,21 +1013,16 @@ for (<Obj> obj : ArrayList<>) {}
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
-### Runners and Countdowntimers
+### Runners
 
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
-### String Matching
+### Countdowntimers
 
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
-### Gradle
-
-<!-- -------------------------- -->
-<!-- Timers -->
-<!-- -------------------------- -->
 ### Timers
 ```java
 // example of using a timer to set the progress on a seekbar
@@ -660,6 +1034,93 @@ new Timer().scheduleAtFixedRate(new TimerTask() {
 }, 0, 300);
 ```
 
+<!-- ------ -->
+<!-- Alerts -->
+<!-- ------ -->
+### String Matching
+
+<!-- ------------------- -->
+<!-- Downloading content -->
+<!-- ------------------- -->
+### Downloading Content :white_check_mark:
+
+**Downloading HTML**
+
+Create async task to handle download
+```java
+public class DownloadURL extends AsyncTask<String, Void, String> {
+    @Override
+    protected String doInBackground(String... urls) {
+        String html = "";
+        try {
+            // initiate connection
+            URL url = new URL(urls[0]);
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            InputStream inputStream = connection.getInputStream();
+            InputStreamReader reader = new InputStreamReader(inputStream);
+
+            // bit by bit, loop through
+            int data = reader.read();
+            while (data != -1) {
+                html += (char) data;
+                data = reader.read();
+            }
+
+            // return result
+            return html;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+}
+```
+
+Create task and download HTML
+```java
+DownloadURL downloadURL = new DownloadURL();
+try {
+    String html = downloadURL.execute(url).get();
+    Log.i("HTML", html);
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
+
+**Downloading image**
+
+Like downloading HTMLs, create an async task
+```java
+public class DownloadImage extends AsyncTask<String, Void, Bitmap> {
+    @Override
+    protected Bitmap doInBackground(String... urls) {
+        try {
+            URL url = new URL(urls[0]);
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.connect();
+            InputStream inputStream = connection.getInputStream();
+            Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+            return bitmap;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+}
+```
+
+Execute task
+```java
+DownloadImage downloadImage = new DownloadImage();
+try {
+    Bitmap bitmap = downloadImage.execute(img).get();
+    imageView.setImageBitmap(bitmap);
+} catch (Exception e) {
+    e.printStackTrace();
+}
+```
+
 <!-- -------------------------------------------------------- -->
 <!-- FRONT END -->
 <!-- -------------------------------------------------------- -->
@@ -669,9 +1130,6 @@ new Timer().scheduleAtFixedRate(new TimerTask() {
 <!-- Interactivity -->
 <!-- ------------- -->
 ### Interactivity
-**Links**
-- https://stackoverflow.com/questions/39950899/what-does-the-onclick-listener-this-mean/39951408
-- f
 
 **Activity click listener**
 ```java
@@ -753,6 +1211,17 @@ listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
 });
 ```
 
+**ListView Listeners**
+```java
+listView.setOnItemClickListener(new OnItemClickListener(){   
+    @Override
+    public void onItemClick(AdapterView<?> adapter, View v, int position){
+        // do something based on the view and position
+        // of the returning callback
+    }
+});
+```
+
 **Notify and Update Changes**
 ```java
 // notify arrayAdapter change, from changes in arrayList
@@ -789,11 +1258,18 @@ lineLayout.addView(imageView);
 <!-- ------ -->
 <!-- Videos -->
 <!-- ------ -->
-### Videos
+### Videos :white_check_mark:
+
+Create a `raw` subdirectory in the `res` folder and copy-past the resource file. <br>
+_Warning_: file names must be all lower case with no special punctation, `_` are allowed.
+
 
 ```java
 // creating video and manager
 VideoView videoView = (VideoView) findViewById(R.id.videoView);
+
+// media controller provides UI handles to scroll and adjust the 
+// video playback
 MediaController mediaController = new MediaController(this);
 
 // create raw folder in res and add in video
@@ -807,38 +1283,15 @@ videoView.setVideoURI(uri);
 mediaController.setAnchorView(vid);
 videoView.setMediaController(m);
 videoView.start();
-
-// create a seekbar, and callback
-SeeekBar volumeControl = (SeekBar) findViewById(R.id.seekBar);
-AudioManager audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
-int maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-int currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-volumeControl.setMax(maxVolume);
-volumeControl.setProgress(currentVolume);
-
-// callback on volume control
-volumeControl.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-    @Override
-    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, progress, 0);
-    }
-
-    @Override
-    public void onStartTrackingTouch(SeekBar seekBar) {
-
-    }
-
-    @Override
-    public void onStopTrackingTouch(SeekBar seekBar) {
-
-    }
-});
 ```
 
 <!-- ----- -->
 <!-- Sound -->
 <!-- ----- -->
-### Sound
+### Sound :white_check_mark: 
+
+Create a `raw` subdirectory in the `res` folder and copy-past the resource file. <br>
+_Warning_: file names must be all lower case with no special punctation, `_` are allowed.
 
 ```java
 // create media player
@@ -846,113 +1299,78 @@ MediaPlayer mediaPlayer = MediaPlayer.create(this, R.raw.nameOfMedia);
 
 // play media
 mediaPlayer.start();
+```
 
+```java
+// create seekbar to control volume or duration
+final AudioManager audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
+int maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+int duration = audioManager.getDuration(); // units in msec
+int currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+
+seekBarVolume.setMax(maxVolume);
+seekBarVolume.setProgress(currentVolume);
+seekBarVolume.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+    @Override
+    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, progress, 0);
+    }
+
+    @Override
+    public void onStartTrackingTouch(SeekBar seekBar) {
+        mediaPlayer.pause();
+    }
+
+    @Override
+    public void onStopTrackingTouch(SeekBar seekBar) {
+        mediaPlayer.start()
+    }
+});
+```
+
+Release resource when audio is done
+```java
 // release any resources if media is done playing
 mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
     public void onCompletion(MediaPlayer mp) {
-        // release resource
         mp.release()
     }
 });
 ```
 
+<!-- ------ -->
+<!-- Images -->
+<!-- ------ --> 
+### Images :white_check_mark:
+**Converting Images to Bitmap**
 
-<!-- ------------------- -->
-<!-- Downloading content -->
-<!-- ------------------- -->
-### Downloading Content
-
-**Downloading HTML**
-
-Create async task to handle download
 ```java
-public class UrlDownloadTask extends AsyncTask<String, Void, String> {
-    @Override
-    protected String doInBackground(String... urls) {
-        String result = "";
-        URL url;
-        HttpURLConnection urlConnection = null;
-        try {
-            url = new URL(urls[0]);
-            urlConnection = (HttpURLConnection) url.openConnection();
-            InputStream input = urlConnection.getInputStream();
-            InputStreamReader reader = new InputStreamReader(input);
-            int data = reader.read();
+// retrieve bitmap from imageView
+BitmapDrawable bitmapDrawable = (BitmapDrawable) imageView.getDrawable();
+Bitmap bitmap = bitmapDrawable.getBitmap();
 
-            while (data != -1) {
-                char current = (char) data;
-                result += current;
-                data = reader.read();
-            }
-
-            return result;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return "Failed";
-        }
-    }
-}
+// convert bitmap to jpg
+ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
+byte[] data = byteArrayOutputStream.toByteArray();
 ```
-
-Execute task
-```java
-UrlDownloadTask task = new urlDownloadTask();
-String url = "URL";
-try {
-    // retrieve HTML
-    String HTML = task1.execute(url).get();
-} catch (Exception e) {
-    e.printStackTrace();;
-}
-```
-
-**Downloading image**
-
-Like downloading HTMLs, create an async task
-```java
-public class ImageDonwloader extends AsyncTask<String, Void, Bitmap> {
-    @Override
-    protected Bitmap doInBackground(String... urls) {
-        try {
-            URL url = new URL(urls[0]);
-            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-            connection.connect();
-            InputStream input = connection.getInputStream();
-            Bitmap bitmap = BitmapFactory.decodeStream(input);
-            return bitmap;
-        } catch (Exception e) {
-            e.printStackTrace();;
-            return null;
-        }
-    }
-}
-```
-
-Execute task
-```java
-ImageDonwloader task = new ImageDonwloader();
-String url = "URL";
-try {
-    // retrieve image as a bitmap
-    Bitmap bitmap = tasks.execute(url).get();
-} catch (Exception e) {
-    e.printStackTrace();;
-}
 
 **Retreiving saved images**
+
+Ask for permission in Manifest, and set up code to request for permission in Activity
 ```xml
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 ```
 
-**Retrieving saved images**
-
+Create intent
 ```java
 // initialize the intent
 Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
 startActivityForResult(intent, 1);
-...
+```
 
+Receive Intent
+```java
 // return results
 @Override
 protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -968,51 +1386,18 @@ protected void onActivityResult(int requestCode, int resultCode, @Nullable Inten
 }
 ```
 
-Ask for permission
-```java
-if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-    requestPermissions(new String[] {Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
-} else {
-    // action if permission has already been granted
-}
-
-...
-
-// callback for permission access
-@Override
-public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-    super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    if (requestCode == 1) {
-        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            // action if permission has already been granted
-        }
-    }
-}
-```
-
 <!-- ------- -->
 <!-- Key pad -->
 <!-- ------- -->
-### Keypad
+### Keypad :white_check_mark:
 
 **Useful links**
 - https://stackoverflow.com/questions/4165414/how-to-hide-soft-keyboard-on-android-after-clicking-outside-edittext
 
-**Submitting input on enter**
-```java
-// on key listener
-@Override
-public boolean onKey(View v, int keyCode, KeyEvent event) {
-    if (keyCode == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN) {
-        // action
-    }
-    return false;
-}
-```
 
 **Hiding keypad when not clicked**
 
-Add this to the keypad. <br>
+Add this to the activity xml (not the elements). <br>
 ```xml
 android:clickable="true" 
 android:focusableInTouchMode="true" 
@@ -1026,9 +1411,9 @@ public void hideKeyboard(View view) {
 }
 ```
 
-onFocusChangeListener
+When active element is not in focus, hide the keypad. The opposite can be true if the activity is in focus (clicking off screen), and then hiding the keypad.
 ```java
-edittext.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+editText.setOnFocusChangeListener(new View.OnFocusChangeListener() {
     @Override
     public void onFocusChange(View v, boolean hasFocus) {
         if (!hasFocus) {
@@ -1038,10 +1423,22 @@ edittext.setOnFocusChangeListener(new View.OnFocusChangeListener() {
 });
 ```
 
+**Submitting input on enter**
+```java
+@Override
+public boolean onKey(View v, int keyCode, KeyEvent event) {
+    if (keyCode == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN) {
+        // action
+        // hide keypad
+    }
+    return false;
+}
+```
+
 <!-- ---- -->
 <!-- Menu -->
 <!-- ---- -->
-### Menu
+### Menu :white_check_mark:
 
 Links:
 - [Documentation](https://developer.android.com/guide/topics/ui/menus)
@@ -1051,6 +1448,7 @@ Links:
 3. On the `File` menu, add a `New > Menu Resource File`
 4. Name the menu file, and this will add the xml in the new folder under menu. 
 
+Add names and ids to menu options 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
@@ -1059,6 +1457,7 @@ Links:
 </menu>
 ```
 
+Inflate menu option onto activity, and set on item click listeners
 ```java
 @Override
 public boolean onCreateOptionsMenu(Menu menu) {
@@ -1067,22 +1466,44 @@ public boolean onCreateOptionsMenu(Menu menu) {
     return super.onCreateOptionsMenu(menu);
 }
 
+// check which menu option is clicked by its id
 @Override
 public boolean onOptionsItemSelected(MenuItem item) {
     super.onOptionsItemSelected(item);
 
     switch (item.getItemId()) {
-        case R.id.settings:
-            Log.i("settings", "Settings");
-            return true;
-        case R.id.help:
-            Log.i("settings", "help");
-            return true;
+        case R.id.item1:
+            // do something
+            break;
+        case R.id.item1:
+            // do something
+            break;
         default:
-            return false;
+            break;
     }
 }
 ```
+
+Long click listeners are enabled individually by getting the menu elements themselves
+```java
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    MenuInflater menuInflater = getMenuInflater();
+    menuInflater.inflate(R.menu.main_menu, menu);
+
+    // get selected elements
+    MenuItem item = menu.findItem(R.id.item1);
+    item.getActionView.setOnLongClickListener(new View.OnLongClickListener() {
+        @Override
+        public boolean onLongClick(View view) {
+            // do something
+            return true
+        }
+    })
+    return super.onCreateOptionsMenu(menu);
+}
+```
+
 
 <!-- ------- -->
 <!-- WebView -->
@@ -1129,3 +1550,9 @@ new AlertDialog.Builder(this)
     })
     .show();
 ```
+
+
+## Plotting
+
+https://stackoverflow.com/questions/9741300/charts-for-android
+https://github.com/PhilJay/MPAndroidChart

@@ -87,3 +87,21 @@ volume -> creating volume on docker
 mount a direcotyr
 
 `--mount type=bind,source=/src/path,target=/dst/path image`
+
+
+## Useful info
+
+https://stackoverflow.com/questions/41485217/mount-current-directory-as-a-volume-in-docker-on-windows-10
+
+Creating volumes for CMD and Bash
+
+```bash
+# CMD
+docker run --rm -it -v %cd%:/usr/src/project image
+
+# Powershell
+docker run --rm -it -v ${PWD}:/usr/src/project image
+
+# Bash
+docker run --rm -it -v $(pwd):/usr/src/project image
+```
