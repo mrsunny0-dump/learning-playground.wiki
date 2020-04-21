@@ -10,8 +10,20 @@ function create_and_clone() {
     echo
 
     # run commands
-    mkdir $PATHNAME
-    cp $FILENAME $PATHNAME/
+    mkdir $PATHNAME 2> /dev/null
+    if [[ $? == "0" ]]; then
+        cp $FILENAME $PATHNAME/
+    fi
+s
+    # remove original file
+    mkdir _temp 2>/dev/null
+    if [[ $? == "0" ]]; then
+        mv $FILENAME $PATHNAME/
+    fi
+    
+    # create _Sidebar.d and _Footer.md
+    touch "${PATHNAME}/_Sidebar.md"
+    touch "${PATHNAME}/_Footer.md"
 
 }
 
@@ -22,9 +34,9 @@ do
     if [[ -f $FILE ]]
     then
         # extract base name
-        # and ignore all underscores
+        # and ignore all underscores, and home.md file
         BASENAME=$(basename $FILE)
-        if [[ ${BASENAME:0:1} != '_' ]]
+        if [[ ${BASENAME:0:1} != '_' && ${BASENAME} != "Home.md" ]]
         then 
             create_and_clone $BASENAME
         fi
