@@ -30,7 +30,10 @@ Markdown Github Preview
 
 ### Jupyter Lab
 
+### Jupyter Hub
+
 ## Android Studio
 
-## Intelliji
+## IntelliJ
 
+## XCode

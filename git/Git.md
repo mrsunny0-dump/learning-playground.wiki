@@ -9,3 +9,21 @@ ln -s /Users/gio/repo/foo.md ./bar/foo.md
 # Good for Git repositories
 cd ./bar && ln -s ../foo.md foo.md
 ```
+
+Ignore casing
+```bash
+git config core.ignorecase false
+```
+
+Remapping existing repo to use sparsecheckout
+Good blog post on this: https://github.blog/2020-01-17-bring-your-monorepo-down-to-size-with-sparse-checkout/
+```bash
+git sparse-checkout init --cone
+git set /path/to/file
+```
+
+Removing all staged files (this may be helpful for beginning to use sparse-checkout): https://stackoverflow.com/questions/23517464/error-cannot-pull-with-rebase-you-have-unstaged-changes
+```bash
+git checkout --
+```
+
