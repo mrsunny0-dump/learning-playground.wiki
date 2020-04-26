@@ -1,5 +1,18 @@
+## Fun links
+Bash cheatsheet: https://gist.github.com/LeCoupa/122b12050f5fb267e75f
+
+[hackertyper.com](https://hackertyper.net/)
+http://hackertyper.com/
+
+(mac) terminal cheatsheet - https://github.com/0nn0/terminal-mac-cheatsheet
+
+https://www.learnenough.com/command-line-tutorial/basics#sec-cleaning_up
+
+emacs -batch -l -dunnet 
+
 # If case statements
 http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html
+
 
 - [ -a FILE ]	True if FILE exists.
 - [ -b FILE ]	True if FILE exists and is a block-special file.
