@@ -26,6 +26,15 @@ android packages: https://android-arsenal.com/tag/40
     - USB debugging
     - No sleep
 
+## Renaming Project
+1. Close Android Studio
+2. Change project root directory name
+3. Open Android Studio
+4. Open the project (not from local history but by browsing to it)
+5. Clean project
+
+Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-android-studio
+
 <!-- -------------------------------------------------------- -->
 <!-- PERMISSIONS -->
 <!-- -------------------------------------------------------- -->
@@ -984,6 +993,27 @@ FirebaseDatabase.getInstance().getReference("users").child("first child").remove
 <!-- -------------------------------------------------------- -->
 ## Backend
 
+### Routines
+
+```java
+Handler mainHandler = new Handler(context.getMainLooper());
+```
+
+```java
+mainHandler.post(new Runnable() {
+
+    @Override
+    public void run() {
+        // run code
+    }
+});
+```
+
+Check which thread you are on
+```java
+Log.i("TAG", Thread.currentThread().getName());
+```
+
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
@@ -1229,6 +1259,12 @@ arrayList.add(<item>);
 arrayList.remove(i);
 arrayAdapter.notifyDataSetChanged();
 ```
+
+### RecyclerViews
+
+More advanced ListViews
+
+Google documentation: https://developer.android.com/guide/topics/ui/layout/recyclerview
 
 <!-- ------- -->
 <!-- Layouts -->
@@ -1551,8 +1587,201 @@ new AlertDialog.Builder(this)
     .show();
 ```
 
+### Custom Adaptors
+https://medium.com/mindorks/custom-array-adapters-made-easy-b6c4930560dd
 
-## Plotting
+XML
+- Create a new `Resource Layout File`
+- Populate the resource fill with the XML, each element with a unique ID to reference
+- Give this resource layout file an ID name, this will be referenced in the adaptor
 
+Adaptor
+- Create a normal java file that references the XML file. This will have 
+- VERY IMPORTANT: the override `getView` function must either convert or create a `converView` which passes
+  to the function, and inflate the custom XML file, which will be referened through R.layout.<name>
+- return this inflated view
+- (OPTIONAL) create a model method which handles the getter/setters that is given to the adaptor
+  and held within the arrays
+
+```java
+// extend the ArrayAdapter Class
+public class ItemAdaptor extends ArrayAdapter<Items> {
+    private Context mContext;
+    private List<Items> itemList;
+
+    // standard constructor
+    public ItemAdaptor(@NonNull Context context, ArrayList<Items> list) {
+        super(context, 0, list);
+        mContext = context;
+        itemList = list;
+        Log.i("ADAPTOR", list.toString());
+    }
+
+    // manage how the item would be populated
+    @NonNull
+    @Override
+    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        // get current element
+        Items currentItem = itemList.get(position);
+
+        // expand View
+        View listItem = convertView;
+        if (listItem == null) {
+            listItem = LayoutInflater.from(mContext).inflate(R.layout.item_list, parent, false);
+        }
+
+        // // update elements
+        TextView textView = listItem.findViewById(R.id.buttonItem);
+        Button button = listItem.findViewById(R.id.buttonItem);
+
+        // update
+        textView.setText(currentItem.text);
+        button.setText(currentItem.button);
+
+        return listItem;
+    }
+}
+```
+
+ListView
+- Setup the listview as normal
+
+
+### UX
+
+**Images and Icons**
+in mipmap > ic_launcher.xml change which background and images it points to
+
+```xml
+android:roundIcon="@mipmap/ic_launcher"
+```
+
+Then in the android manifest, point to this ic_launcher 
+
+**Fonts**
+
+New > Android Resource Directory
+- Directory name = font
+- Resource type = font
+- Add file .tff or others
+- Synchronize fonts by right clicking
+
+More > Add fonts, by downloading its xml file
+
+The fonts are accessible @fonts/<name> or R.fonts.<name>
+
+Note that names must be lowercase with underscore, since these can be declared as variables
+
+**Autocomplete**
+
+Insert an AutoCompleteView
+
+set an ArrayAdapter to the autocomplete text view
+```java
+ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, friends);
+autoCompleteTextView.setAdapter(arrayAdapter);
+
+// set number of letters before suggestion
+autoCompleteTextView.setThreshold(2);
+```
+
+**Autofill**
+
+Go to the edit text XML and edit, useful for credentials or password manager
+```xml
+android:autofillHints="AUTOFILL_HINT_USERNAME"
+android:autofillHints="AUTOFILL_HINT_PASSWORD"
+android:autofillHints="AUTOFILL_HINT_EMAIL"
+```
+
+**Picture in a picture**
+
+Enable in manifest
+```xml
+<activity android:name=".MainActivity"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation">
+```
+
+Execute in thread
+```java
+// enable
+enterPictureInPictureMode();
+
+// change contents when transitioning
+// remove activity bar on the top
+@Override
+public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig) {
+    super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
+
+    if (isInPictureInPictureMode) {
+        // going into PIP
+        getSupportActionBar().hide();
+    } else {
+        // going out of PIP
+        getSupportActionBar().show();
+    }
+}
+```
+
+## Organizing Code
+
+### Organizing Packages
+
+Organizing code: https://dev.to/miguelrodoma95/tips-to-keep-your-android-app-project-organized-361n
+
+Coding guidelines: https://github.com/ribot/android-guidelines/blob/master/project_and_code_guidelines.md <br>
+
+Structuring: https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md 
+
+- Create packages
+  - activities - the activities that manage the views
+  - models - holds data, or data that goes into creating adaptors
+  - adaptors - custom adaptor code on how to visualize the ListViews
+
+### Organizing Res XML files
+
+View files in different subfolders: https://medium.com/mindorks/how-to-put-android-layout-files-in-subfolders-1f7cf07ff48f
+
+Should look like
+- res
+  - layouts
+    - activities
+      - **layout** (<- must be named like this!>) 
+        - file1.xml
+        - file2.xml
+        - file3.xml
+    - adaptors
+      - **layout** (<- must be named like this!>) 
+        - file1.xml
+        - file2.xml
+
+To link this new structure to the code, modify the gradle.app (user side, not package side), which is within
+the android {} braces. 
+
+```xml
+android {
+    compileSdkVersion 28
+    buildToolsVersion "29.0.3"
+
+    ...
+
+    // linking view xml files
+    sourceSets {
+        main {
+            res.srcDirs = [
+                    file("src/main/res/layouts/").listFiles(),
+                    "src/main/res/layouts",
+                    "src/main/res"
+            ]
+        }
+    }
+}
+```
+
+### 3rd Party Packages
+
+### Plotting
 https://stackoverflow.com/questions/9741300/charts-for-android
 https://github.com/PhilJay/MPAndroidChart
