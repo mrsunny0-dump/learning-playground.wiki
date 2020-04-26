@@ -34,6 +34,27 @@ Wirelessly
 <!-- -------------------------------------------------------- -->
 ## Back end
 
+### Delegate Design Pattern
+
+### Observer Design Pattern
+extends this protocol for the manager `ObservableObject`
+
+Note that in the manager, when functions are being updated, they must be updated on the main thread
+so that the Observing controller functions can see it
+
+Include
+```swift
+DispatchQueue.main.sync {
+    self.posts = results.hits
+}
+```
+
+In the view controller - `@ObservedObject var networkManager = NetworkManager()`
+
+In the view controller - `.onAppear` on the View body that needs to get updated, the callback will
+call the function created in ObservableObject
+
+
 <!-- ----- -->
 <!-- Sound -->
 <!-- ----- -->
@@ -138,6 +159,39 @@ struct WeatherData: Decodable {
 
 struct Main: Decodable {
     let temp: Double
+}
+```
+
+### Getting content from the web
+
+```swift
+class NetworkManager: ObservableObject {
+    
+    @Published var posts = [Post]()
+    
+    func fetchData() {
+        if let url = URL(string: frontPageUrl) {
+            let session = URLSession(configuration: .default)
+            let task = session.dataTask(with: url) { (data, response, error) in
+                if error == nil {
+                    let decoder = JSONDecoder()
+                    if let safeData = data {
+                        do {
+                            let results = try decoder.decode(Results.self, from: safeData)
+                            DispatchQueue.main.sync {
+                                self.posts = results.hits
+                            }
+                        } catch {
+                            print(error)
+                        }
+                    }
+                }
+            }
+            
+            // start task
+            task.resume()
+        }
+    }
 }
 ```
 
@@ -542,6 +596,35 @@ func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent c
 }
 ```
 
+### WebView
+import WebKit
+
+```swift
+import Foundation
+import SwiftUI
+import WebKit
+
+//MARK: -
+struct WebView: UIViewRepresentable {
+    
+    let urlString: String?
+    
+    func makeUIView(context: Context) -> WKWebView {
+        return WKWebView()
+    }
+    
+    func updateUIView(_ uiView: WKWebView, context: Context) {
+        if let url = urlString {
+            if let url = URL(string: url) {
+                let request = URLRequest(url: url)
+                uiView.load(request)
+            }
+        }
+    }
+}
+
+```
+
 <!-- ----- -->
 <!-- Menu -->
 <!-- ----- -->
@@ -582,7 +665,6 @@ override func viewWillDisappear(_ animated: Bool) {
 
 ```
 
-
 <!-- ----- -->
 <!-- Sound -->
 <!-- ----- -->
@@ -612,6 +694,9 @@ iOS13 course materials: https://www.appbrewery.co/p/ios-course-resources/
 - [Lyft color picker](https://www.colorbox.io/) 
 - [canva](https://www.canva.com/)
 - [SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols/overview/)
+- [FlatUI Colors](https://flatuicolors.com/)
+- [UIColors](https://www.uicolor.io/) - converting color symbols to different units
+- [Google Fonts](https://fonts.google.com/)
 
 <!-- -------------------------------------------------------- -->
 <!-- Swift Basics  -->
@@ -933,7 +1018,134 @@ Creating code snippets
 - `<#Placeholder#>`, let's you to tab to complete plafeholder
 - Give it a completion shortname to activate XCode suggestion
 
-### Cocoapods
+<!-- -------------------------------------------------------- -->
+<!-- XCode  -->
+<!-- -------------------------------------------------------- -->
+## SwiftUI
+
+Create new views with SwiftUI, not cocoaclass
+
+- `ZStack`
+- `HStack`
+- `VStack`
+- `.overlay()`
+- 'Spacer()'
+- 'Padding()'
+- These commands can be embedded with one another
+- `cmd + click` to embed elements into these forms
+- You have elements, modifiers, snippets, etc.
+- Then you can extract as subview
+- Put this subview 
+- Create files as new SwiftUI views
+
+- To create subviews, create another Swift UI file
+  - Create the struct with the visual properties required
+  - In the \<Name\>_Previews struct, create the subview to visualize and append
+    `.previewLayout(.sizeThatFits)` to only see that item, rather than the entire phone
+
+### Images
+
+```swift
+Image()
+    .resizable()
+    .edgesIgnoringSafeArea(.all)
+```
+
+### Text
+
+Mostly all vector objects can have a foreground and background color property
+
+```swift
+Text("")
+    .font(.system(size: 50))
+    .fontWeight(.heavy)
+    .foregroundColor(.white)
+    .padding(.horizontal)
+```
+
+### List View
+
+Protocol of `Identifiable`, need an id property
+
+Create your own struct for the list view
+
+```swift
+List(posts) { post in
+    Text(post.title)
+}
+```
+
+### Navigation View
+
+Note that this is the way to navigate between views, rather than using segues
+
+Embed elements in a `NavigationView` and use `NavigationLink(destination: )`
+
+Example code
+
+```swift
+NavigationView {
+    List(networkManager.posts) { post in
+        NavigationLink(destination: DetailView(url: post.url)) {
+            HStack {
+                Text(String(post.points))
+                Text(post.title)
+            }
+            
+        }
+    }
+    .navigationBarTitle("TITLE")
+}
+.onAppear {
+    self.networkManager.fetchData()
+}
+```
+
+### Example
+An example
+```swift
+ZStack {
+    Color(red: 0.5, green: 0.5, blue: 0.5)
+        .edgesIgnoringSafeArea(.all)
+    VStack {
+        Image("image")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 150, height: 150)
+            .clipShape(Circle())
+            .overlay(
+                Circle().stroke(Color.white, lineWidth: 5)
+            )
+        
+        Text("Business Card Name")
+            .font(.custom("Roboto-Regular", size: 40))
+            .bold()
+            .foregroundColor(.white)
+        
+        Text("Another text")
+            .font(.system(size: 25))
+            .bold()
+            .foregroundColor(.white)
+        
+        Divider()
+        
+        RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*//*@PLACEHOLDER=Corner Radius@*/20.0/*@END_MENU_TOKEN@*/)
+            .frame(height: 50)
+            .foregroundColor(.white)
+            .overlay(Text("This is my phone number"))
+    }
+}
+```
+
+### Changing Struct State
+
+Create a State wrapper, rather than marking functions with mutating, especially when closures are done
+
+```swift
+@State var Element
+```
+
+## Cocoapods
 
 **Other Package Manager**
 - [Cocoapods](https://cocoapods.org/)
@@ -987,6 +1199,10 @@ COCOAPODS
 
 - Keyboard handling - https://github.com/hackiftekhar/IQKeyboardManager
 
+SwiftyJSON
+
+Alamofire REST
+
 <!-- -------------------------------------------------------- -->
 <!-- XCode  -->
 <!-- -------------------------------------------------------- -->
@@ -1013,3 +1229,4 @@ COCOAPODS
 - `cmd + B` = rebuild, in case there are still red highlights
 - `cmd + R` = run code onto phone/simulator
 - `cmd + K` = toggle keypad on simulator
+- `cmd + I` = reindent code
