@@ -38,6 +38,8 @@ Wirelessly
 <!-- Sound -->
 <!-- ----- -->
 ### Timer
+
+Basic declaration
 ```swift
 // initialize global timer counter
 var counter = 100
@@ -54,6 +56,18 @@ let timer = Timer.scheduledTimer(
 @objc func fire() {
     if counter != 0 {
         counter -= 1
+    }
+}
+```
+
+With callback
+```swift
+Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { (timer) in
+    if charIndex < titleText.count - 1 {
+        self.titleLabel.text?.append("100")
+        charIndex += 1
+    } else {
+        timer.invalidate()
     }
 }
 ```
@@ -200,6 +214,31 @@ func locationManager(_ manager: CLLocationManager, didFailWithError error: Error
 <!-- -------------------------------------------------------- -->
 ## Front end
 
+### Lifecycle
+
+**viewDidLoad()**
+
+Only called once
+
+**viewWillAppear()**
+
+Called when view is present
+
+**viewDidAppear()**
+
+Good to start timers or UI operations
+
+**viewWillDisappear()**
+
+View is still present, but is transitioning to another view. Any animations or goodbyes are done here
+
+**viewDidDisappear()**
+
+Off the screen, last chance to do any remaining operations that may affect the next view
+
+<!-- --------------- -->
+<!-- UIInteractivity -->
+<!-- --------------- -->
 ### Auto Layout
 [Documentation](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/index.html)
 
@@ -209,6 +248,137 @@ func locationManager(_ manager: CLLocationManager, didFailWithError error: Error
 
 - Autoshrink font size, choose a minimum font size
 - Line number = 0, will make the text fit the area 
+
+<!-- ---------- -->
+<!-- Table View -->
+<!-- ---------- -->
+### Table View
+
+**Setting up**
+- Add in table view
+- Give it a table view cell (prototype)
+- Customize how texts should be arranged
+- Give it an identifier
+- You can also have a custom table view controller, which is a default view controller with just a table view
+- The TableView sets up the overall aesthetics such as line, seperators, the TableViewCell arranges how the data should appear per row.
+
+Table view should have a table view cell with an identifier, this identifier will be used to specify the table layout in the delegate methods. 
+
+
+**UITableViewDataSource**
+
+First set up the `UITableViewDataSource`
+
+```swift
+@IBOutlet weak var tableView: UITableView!
+
+// note this is dataSource, not a delegate
+// also, note that this does not require optional packaging
+tableView.dataSource = self
+```
+
+Delegate methods
+```swift
+//MARK: - UI Table
+extension ChatViewController: UITableViewDataSource {
+    // return number of rows (or numbers in array)
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return messages.count
+    }
+    
+    // column
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: K.cellIdentifier, for: indexPath)
+    }
+}
+```
+
+**UITableViewDelegate**
+
+The delegate adds interactivity to each cell in the table view
+
+```swift
+// in the viewDidLoad()
+{
+    tableView.delegate = self
+}
+
+...
+
+extension ChatViewController: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        print(indexPath.row)
+    }
+}
+```
+
+**Designing custom cells**
+
+Create a new file in Views subclassing UITableViewCell, and checkmark the .xib option. This will create a .swift file and a .xib file, which allows you to change the layout of a TableViewCell
+
+Give the cell (root parent view) an identifier name, this is the same practice as giving a UITextViewCell an identifier to be dequed from the TablView
+
+Ctrl click the fields you want to update on the .xib fil to the accompanying .swift file, these are the properties that can be changed, make sure the names do not override the inherented class names (like textLabel)
+
+```swift
+class MessageCell: UITableViewCell {
+
+    @IBOutlet weak var messageBubble: UIView!
+    @IBOutlet weak var label: UILabel!
+    @IBOutlet weak var rightImageView: UIImageView!
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+        // round corners
+        messageBubble.layer.cornerRadius = messageBubble.frame.size.height / 5
+    }
+
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+
+        // Configure the view for the selected state
+    }
+    
+}
+```
+
+In the viewDidLoad() of the controller file that will interact with the table view which will contain this custom table view cell
+
+```swift
+// K.cellNibName = actualy string name of the .xib file
+// K.cellIdentifier = name of the root parent view in the .xib file
+// use a K struct to hold in names
+tableView.register(UINib(nibName: K.cellNibName, bundle: nil), forCellReuseIdentifier: K.cellIdentifier)
+```
+
+In the tableView() method for UITableViewDataSource. Note that you need to downcast to access the specific swift name you gave the .xib table view
+
+```swift
+// column
+func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+    let cell = tableView.dequeueReusableCell(withIdentifier: K.cellIdentifier, for: indexPath) as! MessageCell
+    
+    // update the specific fields that you provided in the .xib file
+    // while not conflicting with names of the UITableViewCell names
+    cell.label?.text = messages[indexPath.row].body
+    
+    return cell
+}
+```
+
+<!-- ---------- -->
+<!-- Table View -->
+<!-- ---------- -->
+### Creating constants
+
+Create a struct with static fields. This is great to assign labels and segue names. Typically the name starts with K.
+```swift
+struct K {
+    static let F1 = ""
+    static let F2 = ""
+}
+```
 
 <!-- --------------- -->
 <!-- UIInteractivity -->
@@ -225,6 +395,21 @@ Go to the element and ctrl+drag onto the code. Give it a name, and that will be 
 - Create a `Cocoa Touch Class`
 - Create the new class (uppercase) controller, with a suffix of "controller"
 - Click on the view controller and identify it with the new class controller
+
+To keep navigation bar
+- Go to root view
+- Click on `Editor` tab, `Embed In > Navigation Controller` to give a header bar to each view when tansitioned into
+
+**Types of presentations**
+- Show - showed on stack, the initial view does not disappear
+- Show Detail - column layout
+- Modally - covers the initial view, will remove the initial view
+- Popover Presentation - can be removed by clicking anywhere else on the screen
+
+**Automatic**
+Segues can be made automatically for clicks
+- `ctrl + click` a button and drag it to a another view
+- that button will now segue to the next view when clicked
 
 **Basic** 
 ```swift
@@ -255,14 +440,22 @@ self.present(secondVC, animated: true, completion: nil)
 // to send over data
 override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 if segue.identifier == "goToResults" {
-    let destinationVC = segue.destination as! SecondViewController // this is a force downcast
+    // this is a force downcast
+    let destinationVC = segue.destination as! SecondViewController 
+
+    // when passing variables to the next controller, especially for UI elements
+    // the element must be defined, and its done in viewDidLoad()
     destinationVC.bmiScore = String(format: "%.2f", BMI)
 }
 ```
 
 **Going back**
 ```swift
+// go back one
 self.dismiss(animated: true, completion: nil)
+
+// go back to root
+navigationController?.popToRootViewController(animated: true)
 ```
 
 <!-- ----- -->
@@ -305,6 +498,92 @@ setProgress(progress: Float, transition: Bool)
 ```
 
 <!-- ----- -->
+<!-- UI Picker -->
+<!-- ----- -->
+### Scroll picker
+
+Add protocol to controller, `UIPickerViewDataSource` and `UIPickerViewDelegate`
+```swift
+class ViewController: UIViewController, UIPickerViewDataSource, UIPickerViewDelegate{}
+```
+
+Set up delegate to UIPicker
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    <UIPickerView>.dataSource = self
+    <UIPickerView>.delegate = self
+}
+```
+
+Add protocol methods, this will add the number of columns
+```swift
+func numberOfComponents(in pickerView: UIPickerView) -> Int {
+    return #
+}
+```
+
+Get the number of rows
+```swift
+func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> {
+    return #
+}
+```
+
+Create function to display picker view
+```swift
+func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+    return <String>
+}
+
+func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+    code
+}
+```
+
+<!-- ----- -->
+<!-- Menu -->
+<!-- ----- -->
+### Navigation Controller
+
+Embed the main view with a navigation controller
+
+Add elements like a button with `Bar Button Item`
+
+To remove default elements to the navigation controller
+
+```swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    // hide elements
+    navigationItem.hidesBackButton = false/true
+
+    // adding a title
+    self.title = "String"
+}
+```
+
+To remove the navigation bar entirely on a specific view, remember to always call the super function.
+
+```swift
+// remove navbar when appear
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    navigationController?.isNavigationBarHidden = true
+}
+
+// bring it back up when disappear, and moving to another view
+override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+    navigationController?.isNavigationBarHidden = false
+}
+
+```
+
+
+<!-- ----- -->
 <!-- Sound -->
 <!-- ----- -->
 ### UX Design
@@ -339,6 +618,35 @@ iOS13 course materials: https://www.appbrewery.co/p/ios-course-resources/
 <!-- -------------------------------------------------------- -->
 ## Swift Basics
 
+### Data types
+
+Checking classes
+```swift
+if <Class in Question> is <Class> {
+
+}
+```
+
+Asserting types, and downcasting (specifying). The `as` keyword is upcasting, but used less frequently.
+```swift
+<Class in Question> as <Class Required> // cast to superclass
+<Class in Question> as! <Class Required> // perform optional binding
+<Class in Question> as? <Class Required> // could have runtime error
+```
+
+Special classes
+```swift
+// Any, much like declaring Object
+Any 
+
+// must be a subclass
+AnyObject
+
+// imported from Foundation class
+NSObject
+```
+
+
 ### Functions
 
 ```swift
@@ -356,6 +664,19 @@ var F = Function(data)
 ```
 
 ### Closures
+
+**Coordinating data with callbacks**
+
+Bubbling actions to the main queue when changing the View. Note that self is needed within closures (callbacks)
+
+```swift
+DispatchQueue.main.async {
+    self.messageTextfield.text = ""
+}
+```
+
+**Creating closures**
+
 ```swift
 // explicit type declarations
 { 
@@ -612,6 +933,60 @@ Creating code snippets
 - `<#Placeholder#>`, let's you to tab to complete plafeholder
 - Give it a completion shortname to activate XCode suggestion
 
+### Cocoapods
+
+**Other Package Manager**
+- [Cocoapods](https://cocoapods.org/)
+- Carthage
+- Swift package manager
+
+
+SWIFT DEPENDENCIES
+File > Swift Packages > Add Package Dependecy
+
+For now, install cocoapods first, then add the swift package to avoid conflict. The other way around brings up issues.
+
+Paste in the Github URL
+
+---
+
+COCOAPODS
+
+**Setting up Cocoapods**
+- if using rbenv global ruby (2.6.3)
+- brew install libffi
+- gem install ffi (there are some incompatabilities)
+- gem install cocoapods
+- pod setup --verbose
+- Check with pod --version (1.9.1)
+
+**Install a pod**
+- `pod init`
+- open Podfile
+- `pod 'CLTypingLabel'`
+- OR: `pod 'CLTypingLabel', '~> 0.4.0'`
+- `pod install`
+- `pod update`
+
+**Removing a pod**
+- Remove line from Podfile
+- Close down project
+- pod install (will remove the pod which line was removed)
+- Refactor code
+
+**Remove any bugs**
+- Pods file (`cmd + 1')
+- Pods left tab
+- Build Settings
+- General Position-Dependent Code = Yes
+
+<!-- -------------------------------------------------------- -->
+<!-- XCode  -->
+<!-- -------------------------------------------------------- -->
+## Useful Packages
+
+- Keyboard handling - https://github.com/hackiftekhar/IQKeyboardManager
+
 <!-- -------------------------------------------------------- -->
 <!-- XCode  -->
 <!-- -------------------------------------------------------- -->
@@ -637,3 +1012,4 @@ Creating code snippets
 **Commands**
 - `cmd + B` = rebuild, in case there are still red highlights
 - `cmd + R` = run code onto phone/simulator
+- `cmd + K` = toggle keypad on simulator
