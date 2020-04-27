@@ -35,6 +35,8 @@ android packages: https://android-arsenal.com/tag/40
 
 Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-android-studio
 
+Open source android projects: https://github.com/pcqpcq/open-source-android-apps
+
 <!-- -------------------------------------------------------- -->
 <!-- PERMISSIONS -->
 <!-- -------------------------------------------------------- -->

@@ -1203,6 +1203,8 @@ SwiftyJSON
 
 Alamofire REST
 
+Open source iOS apps - https://github.com/dkhamsing/open-source-ios-apps
+
 <!-- -------------------------------------------------------- -->
 <!-- XCode  -->
 <!-- -------------------------------------------------------- -->

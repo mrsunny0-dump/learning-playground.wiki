@@ -27,3 +27,22 @@ Removing all staged files (this may be helpful for beginning to use sparse-check
 git checkout --
 ```
 
+### Learning
+https://learngitbranching.js.org/
+
+
+
+### Git Diagram
+
+http://marklodato.github.io/visual-git-guide/index-en.html
+
+### Revert/Reset/Checkout
+
+**Revert**
+Creates a commit and tries to undo the changes
+
+**Reset**
+Goes back to a previous state, or unstages the current files
+
+**Checkout**
+
