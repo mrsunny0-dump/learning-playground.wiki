@@ -35,7 +35,7 @@ android packages: https://android-arsenal.com/tag/40
 
 Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-android-studio
 
-Open source android projects: https://github.com/pcqpcq/open-source-android-apps
+Open source android projects: https://github.com/pcqpcq/open-source-android-apps 
 
 <!-- -------------------------------------------------------- -->
 <!-- PERMISSIONS -->
@@ -1292,6 +1292,91 @@ lineLayout.addView(imageView);
 ```
 
 **Gridlayout**
+
+<!-- ------- -->
+<!-- Fragments -->
+<!-- ------- -->
+### Fragments
+
+Very useful tutorial: https://www.youtube.com/watch?v=i22INe14JUc
+
+Note
+- On the fragment xml resource file, make sure the height (and/or width) is set to wrap content, so it doesn't take an entire screen to manage the elements
+- onCreate -> onCreateView
+- need to inflate view using inflater
+- this = getActivity(), because it will be called by the main activity holding the fragment
+- Need to implement and interface which will be extended by the activity that uses the fragment
+- Need to also create onAttach()
+
+In the fragment code
+```java
+public interface FragmentListener {
+    void onInputSent();
+}
+```
+
+```java
+public class FragmentX extends Fragment {
+    // initialize listener
+    private FragmentListener listener;
+    
+    // initialize elements
+    View widget;
+
+    // note that there is onCreate -> onCreateView
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflator inflator, @Nullable Viewgroup container, @Nullable Bundle savedInstanceState) {
+        // inflate layout
+        View view = inflater.inflate(R.layout.<fragment_name>, container, false);
+
+        // all instances to widgets need the view
+        widget = view.findViewById(<R.id>);
+
+        // fragment context
+        // this = getActivity() 
+
+        return view
+    }
+}
+```
+
+Need to attach fragment to the activity
+```java
+@Override
+public void onAttach(Context context) {
+    super.onAttach(context);
+    if (context instanceof FragmentListener) {
+        lister = (FragmentListener) context;
+    } else {
+        throw new RuntimeException(context.toString());
+    }
+}
+
+@Override
+public void onDetach() {
+    super.onDetach();
+    listener = null;
+}
+```
+
+On the main activity hosting the fragment
+
+```java
+{
+    viewPager = findViewById(R.id.container);
+    setupViewPager(viewPager);
+
+    // set pager section
+    viewPager.setCurrentItem(2);
+}   
+
+private void setupViewPager(ViewPager viewPager) {
+    SectionsStatePageAdapter adapter = new ...
+}
+
+
+```
 
 <!-- ------ -->
 <!-- Videos -->
