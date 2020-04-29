@@ -1339,6 +1339,9 @@ for (int i=0; i<5; i++) {
     Map<String,String> info = new HashMap<>();
     info.put("key1", "value1");
     info.put("key2", "value2");
+
+    // add the key value pairs to the List
+    data.add(info);
 }
 
 // create array adaptor
@@ -1347,7 +1350,7 @@ for (int i=0; i<5; i++) {
 SimpleAdapter simpleAdapter = new SimpleAdapter(getApplicationContext(), 
     data, 
     android.R.layout.simple_list_item_2, 
-    new String[] {"key1", "key2"}, 
+    new String[] {"key1", "key2"}, // <- important, these are the keys in your hashmap
     new int[] {android.R.id.text1, android.R.id.text2});
 listView.setAdapter(simpleAdapter);
 ```
