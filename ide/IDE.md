@@ -17,6 +17,8 @@ Markdown Emoji
 
 Markdown Github Preview
 
+Word wrap = alt+Z (toggle)
+
 
 ## Atom
 
