@@ -314,12 +314,18 @@ Types of data storage
 - Core Data - can use SQLite, but is OOP
 - Realm - open source framework, faster and easier than CoreData, a separate package
 
-Datum Free
+Datum Free, SQLite viewer
 
 Find where data is stored: 
 ```swift
 let dataFilePath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Items.plist")
 ```
+
+<!-- ------------- -->
+<!-- Passing Data -->
+<!-- ------------- -->
+### Passing Data Between Controllers
+https://learnappmaking.com/pass-data-between-view-controllers-swift-how-to/
 
 <!-- ------------- -->
 <!-- User Defaults -->

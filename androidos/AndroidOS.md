@@ -37,6 +37,24 @@ Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-
 
 Open source android projects: https://github.com/pcqpcq/open-source-android-apps 
 
+### Gradle
+
+If you exceed 64K references and calls in an app
+
+```xml
+defaultConfig {
+    multiDexEnabled true
+}
+
+...
+
+dependencies {
+    ...
+    compile: 'com.android.support:multidex:1.0.1'
+}
+
+```
+
 <!-- -------------------------------------------------------- -->
 <!-- PERMISSIONS -->
 <!-- -------------------------------------------------------- -->
@@ -201,6 +219,12 @@ In the app
 
 **Setting Up Location Managers**
 ```java
+// in body
+public LocationManager locationManager;
+public LocationListener locationListener;
+
+...
+
 // update current location
 locationManager = (LocationManager) this.getSystemService(Context.LOCATION_SERVICE);
 locationListener = new LocationListener() {
@@ -252,6 +276,11 @@ mMap.setOnMapLongClickListener(new GoogleMap.OnMapLongClickListener() {
 });
 ```
 
+**Get last known location**
+```java
+Location lastKnownLocation = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER))
+```
+
 **GeoEncoder**
 
 Get specific location from longitude and latitude
@@ -287,6 +316,19 @@ try {
 An example would look like this
 ```
 Address[addressLines=[0:"185 St Marks Ave, Brooklyn, NY 11238, USA"],feature=185,admin=New York,sub-admin=Kings County,locality=null,thoroughfare=Saint Marks Avenue,postalCode=11238,countryCode=US,countryName=United States,hasLatitude=true,latitude=40.679071,hasLongitude=true,longitude=-73.9698219,phone=null,url=null,extras=null]
+```
+
+**Bound Markers**
+
+Having multiple markers
+
+```java
+LatLngBounds.Builder builder = new LatLngBounds.Builder();
+builder.include(new LatLng(...))
+builder.include(new LatLng(...))
+builder.include(new LatLng(...))
+LatLngBounds bounds = builder.buld();
+LatLng center = bounds.getCenter();
 ```
 
 <!-- --------- -->
@@ -514,6 +556,8 @@ sharedPreferences.edit().putString("label", serializedString).apply();
 // retrieve from shared preferences
 String username = sharedPreferences.getString("label", "default");
 ```
+
+Note that serializable can only serialize List like arrays. So Arraylist works.
 
 **HashSet**<br>
 [HashSet](https://www.javatpoint.com/java-hashset), for efficient transfer of data
@@ -990,6 +1034,8 @@ FirebaseDatabase.getInstance().getReference("users").child("first child").remove
 <!-- --- -->
 ### AWS
 
+Cognito
+
 <!-- -------------------------------------------------------- -->
 <!-- BACKEND -->
 <!-- -------------------------------------------------------- -->
@@ -1047,10 +1093,93 @@ for (<Obj> obj : ArrayList<>) {}
 <!-- ------ -->
 ### Runners
 
+Use a handler to call a runnable every X milliseconds. This will call only once.
+
+```java
+handler.postDelayed(new Runnable() {
+    @Override
+    public void run() {
+        // Toast.makeText(getApplicationContext(), "HELLO", Toast.LENGTH_SHORT).show();
+        Log.i("RUN", "HELLO");
+    }
+}, 1000);
+```
+
+This will loop the delay, at a specified interval in the runnerable class.
+
+```java
+private Runnable runnableCode = new Runnable() {
+    @Override
+    public void run() {
+      // Do something here on the main thread
+      Log.d("Handlers", "Called on main thread");
+      // Repeat this the same runnable code block again another 2 seconds
+      // 'this' is referencing the Runnable object
+      handler.postDelayed(this, 2000);
+    }
+};
+// Start the initial runnable task by posting through the handler
+handler.post(runnableCode);
+```
+
+And then stop the delay by removing the callback
+
+```java
+handler.removeCallbacks(runnableCode);
+```
+
 <!-- ------ -->
 <!-- Alerts -->
 <!-- ------ -->
-### Countdowntimers
+### Async Tasks
+```java
+private class AsyncTaskRunner extends AsyncTask<String, String, String> {
+
+        private String resp;
+        ProgressDialog progressDialog;
+
+        @Override
+        protected String doInBackground(String... params) {
+            publishProgress("Sleeping..."); // Calls onProgressUpdate()
+            try {
+                int time = Integer.parseInt(params[0])*1000;
+
+                Thread.sleep(time);
+                resp = "Slept for " + params[0] + " seconds";
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+                resp = e.getMessage();
+            } catch (Exception e) {
+                e.printStackTrace();
+                resp = e.getMessage();
+            }
+            return resp;
+        }
+
+
+        @Override
+        protected void onPostExecute(String result) {
+            // execution of result of Long time consuming operation
+            progressDialog.dismiss();
+            finalResult.setText(result);
+        }
+
+
+        @Override
+        protected void onPreExecute() {
+            progressDialog = ProgressDialog.show(MainActivity.this,
+                    "ProgressDialog",
+                    "Wait for "+time.getText().toString()+ " seconds");
+        }
+
+
+        @Override
+        protected void onProgressUpdate(String... text) {
+            finalResult.setText(text[0]);
+            
+        }
+    }
+```
 
 <!-- ------ -->
 <!-- Alerts -->
@@ -1732,7 +1861,19 @@ new AlertDialog.Builder(this)
     .show();
 ```
 
-### UX
+### Action Bar
+
+Use `getSupportActionBar()` to get current instance of action bar
+
+For a full screen app.
+
+```java
+onCreate() {
+    getSupportActionBar().hide();
+}
+```
+
+### Extra UX
 
 **Images and Icons**
 in mipmap > ic_launcher.xml change which background and images it points to
