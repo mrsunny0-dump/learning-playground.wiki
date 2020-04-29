@@ -10,7 +10,9 @@ https://www.learnenough.com/command-line-tutorial/basics#sec-cleaning_up
 
 emacs -batch -l -dunnet 
 
-# If case statements
+## User Defaults
+
+## If case statements
 http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html
 
 
@@ -39,6 +41,10 @@ http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html
 ## Idioms
 Note, when working with files, default to using `"$X"` when expanding file variables 
 
+<!-- ----------- -->
+<!-- While loops -->
+<!-- ----------- -->
+### While loops
 ```bash
 while read LINE
 do
@@ -54,10 +60,169 @@ do
 done
 ```
 
+<!-- -------- -->
+<!-- Checking -->
+<!-- -------- -->
+### Checking
 Check internal field seperator
 ```bash
 set | grep ^IFS
 ```
+
+Math operations
+```bash
+let A=2*100
+[[ $? ]] || exit 1 
+
+let B=1203*faoefha
+[[ $? ]] || exit 1 
+```
+
+Variables exists
+```bash
+[[ -n $1 ]] || echo "Your variable does not exists"; exit 1 
+```
+
+```bash
+sort -nh -k1,1 | uniq | sort -k
+```
+
+```
+git status | grep "" | wc -[cwl]
+```
+### File parsing
+
+**Removing leading prefixes or trailing suffixes**
+```bash
+FILE="/home/vivek/lighttpd.tar.gz"
+basename "$FILE"
+f="$(basename -- $FILE)" # = lighttpd.tar.gz
+echo "$f"
+
+echo ${FILE##*/} # = lighttpd.tar.gz
+
+## another example ##
+url="https://www.cyberciti.biz/files/mastering-vi-vim.pdf"
+echo "${url##*/}" mastering-vi-vim.pdf
+
+# cut off the first parent branch
+echo "${url#*/}" # /www.cyberciti.biz/files/mastering-vi-vim.pdf
+
+# going backwards
+echo ${FILE%.*} #  /home/vivek/lighttpd.tar
+```
+
+### Growing an Array
+
+Even if the array isn't declared, expand and grow an array in a new array ()
+
+```bash
+for i in {1..5}
+do
+  ARRAY=("${ARRAY[@]}" $i)
+done
+```
+
+Getting files in placing in an array; however, this method is not recommended
+
+```bash
+FILES=($(ls *.txt))
+```
+
+### User Defaults
+
+**Shifting**
+```bash
+while [[ $# != 0 ]]
+do
+  case $1 in
+    a) 
+      # if this requires an argument
+      [[ -e $2 ]] || exit 1
+      ARG=$2
+      shift
+      ;;
+    b) ;;
+    c) ;;
+  esac
+  shift
+done
+```
+
+**Getopts**
+
+keywords
+- `getopts abc OPTION`
+- `$OPTARG`
+- `OPTIND`
+
+```bash
+while getopts abc: OPTION
+do
+    case $OPTION in 
+        a) ;;
+        b) ;;
+        c) echo $OPTARG ;;
+    esac
+done
+
+shift "$(( OPTIND - 1 ))"
+
+echo $1
+```
+
+**Getopt**
+: requires field
+
+:: optional param
+
+--long name,other
+
+```bash
+opts=(getopt -o a::b:cde --long file::,name:,help -- "@")
+eval set -- "$opts"
+```
+
+## Passing variables from functions
+
+```bash
+function a() {}
+function a {}
+a() {}
+
+function a() {
+  # return a variable, and return as $?, but unlike exit
+  return 100
+
+  # use local
+  # this does not overwrite the original out-of-scope variable that is called
+  local NAME=$1
+
+}
+
+echo $?
+
+```
+
+## Difference between () and $()
+
+$() calls a subshell and outputs the STDOUT to a variable
+() collects whatever is inside and forms an array, each element can be indexed. Indexing beings at 1
+${ARRAY[0]}
+${!ARRAY[@]}
+${#ARRAY[@]}
+${#ARRAY[0]}
+
+Note that arrays need spacing and no delimiters
+
+```bash
+ARRAY=(one two three)
+
+echo "${!ARRAY[@]}" # 0 1 2, creates another array to loop through
+echo "${#ARRAY[@]}"
+echo "${#ARRAY[0]}"
+```
+
 
 ## Batch processing
 Note that space after the brace, and no space on the last but delimited with ; this will output all the STDOUT from the {} in a single stream.

@@ -31,6 +31,20 @@ git checkout --
 https://learngitbranching.js.org/
 
 
+## SparseCheckout
+
+https://github.blog/2020-01-17-bring-your-monorepo-down-to-size-with-sparse-checkout/
+
+disabling
+```bash
+git sparse-checkout disable 
+```
+
+
+(2014 - https://theoryl1.wordpress.com/2014/08/28/remove-sub-directory-from-git-sparse-checkout/)
+1. first delete the sub directory
+2. open .git/info/sparse-checkout , delete the sub directory name in the list
+3. git read-tree -mu HEAD
 
 ### Git Diagram
 

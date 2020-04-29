@@ -1268,6 +1268,65 @@ More advanced ListViews
 
 Google documentation: https://developer.android.com/guide/topics/ui/layout/recyclerview
 
+### Custom Adaptors
+https://medium.com/mindorks/custom-array-adapters-made-easy-b6c4930560dd
+
+XML
+- Create a new `Resource Layout File`
+- Populate the resource fill with the XML, each element with a unique ID to reference
+- Give this resource layout file an ID name, this will be referenced in the adaptor
+
+Adaptor
+- Create a normal java file that references the XML file.
+- VERY IMPORTANT: the override `getView` function must either convert or create a `converView` which passes
+  to the function, and inflate the custom XML file, which will be referened through R.layout.<name>
+- return this inflated view
+- (OPTIONAL) create a model method which handles the getter/setters that is given to the adaptor
+  and held within the arrays
+
+```java
+// extend the ArrayAdapter Class
+public class ItemAdaptor extends ArrayAdapter<Items> {
+    private Context mContext;
+    private List<Items> itemList;
+
+    // standard constructor
+    public ItemAdaptor(@NonNull Context context, ArrayList<Items> list) {
+        super(context, 0, list);
+        mContext = context;
+        itemList = list;
+        Log.i("ADAPTOR", list.toString());
+    }
+
+    // manage how the item should be populated
+    @NonNull
+    @Override
+    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+        // get current element
+        Items currentItem = itemList.get(position);
+
+        // expand View
+        View listItem = convertView;
+        if (listItem == null) {
+            listItem = LayoutInflater.from(mContext).inflate(R.layout.item_list, parent, false);
+        }
+
+        // // update elements
+        TextView textView = listItem.findViewById(R.id.buttonItem);
+        Button button = listItem.findViewById(R.id.buttonItem);
+
+        // update
+        textView.setText(currentItem.text);
+        button.setText(currentItem.button);
+
+        return listItem;
+    }
+}
+```
+
+ListView
+- Setup the listview as normal
+
 <!-- ------- -->
 <!-- Layouts -->
 <!-- ------- -->
@@ -1374,7 +1433,6 @@ On the main activity hosting the fragment
 private void setupViewPager(ViewPager viewPager) {
     SectionsStatePageAdapter adapter = new ...
 }
-
 
 ```
 
@@ -1673,66 +1731,6 @@ new AlertDialog.Builder(this)
     })
     .show();
 ```
-
-### Custom Adaptors
-https://medium.com/mindorks/custom-array-adapters-made-easy-b6c4930560dd
-
-XML
-- Create a new `Resource Layout File`
-- Populate the resource fill with the XML, each element with a unique ID to reference
-- Give this resource layout file an ID name, this will be referenced in the adaptor
-
-Adaptor
-- Create a normal java file that references the XML file. This will have 
-- VERY IMPORTANT: the override `getView` function must either convert or create a `converView` which passes
-  to the function, and inflate the custom XML file, which will be referened through R.layout.<name>
-- return this inflated view
-- (OPTIONAL) create a model method which handles the getter/setters that is given to the adaptor
-  and held within the arrays
-
-```java
-// extend the ArrayAdapter Class
-public class ItemAdaptor extends ArrayAdapter<Items> {
-    private Context mContext;
-    private List<Items> itemList;
-
-    // standard constructor
-    public ItemAdaptor(@NonNull Context context, ArrayList<Items> list) {
-        super(context, 0, list);
-        mContext = context;
-        itemList = list;
-        Log.i("ADAPTOR", list.toString());
-    }
-
-    // manage how the item would be populated
-    @NonNull
-    @Override
-    public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        // get current element
-        Items currentItem = itemList.get(position);
-
-        // expand View
-        View listItem = convertView;
-        if (listItem == null) {
-            listItem = LayoutInflater.from(mContext).inflate(R.layout.item_list, parent, false);
-        }
-
-        // // update elements
-        TextView textView = listItem.findViewById(R.id.buttonItem);
-        Button button = listItem.findViewById(R.id.buttonItem);
-
-        // update
-        textView.setText(currentItem.text);
-        button.setText(currentItem.button);
-
-        return listItem;
-    }
-}
-```
-
-ListView
-- Setup the listview as normal
-
 
 ### UX
 
