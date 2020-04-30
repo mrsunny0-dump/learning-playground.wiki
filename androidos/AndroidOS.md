@@ -26,33 +26,6 @@ android packages: https://android-arsenal.com/tag/40
     - USB debugging
     - No sleep
 
-## Renaming Project
-1. Close Android Studio
-2. Change project root directory name
-3. Open Android Studio
-4. Open the project (not from local history but by browsing to it)
-5. Clean project
-
-Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-android-studio
-
-Open source android projects: https://github.com/pcqpcq/open-source-android-apps 
-
-### Gradle
-
-If you exceed 64K references and calls in an app
-
-```xml
-defaultConfig {
-    multiDexEnabled true
-}
-
-...
-
-dependencies {
-    ...
-    compile: 'com.android.support:multidex:1.0.1'
-}
-
 ```
 
 <!-- -------------------------------------------------------- -->
@@ -1490,6 +1463,7 @@ lineLayout.addView(imageView);
 ### Fragments
 
 Very useful tutorial: https://www.youtube.com/watch?v=i22INe14JUc
+Another tutorial on fragments: https://www.youtube.com/watch?v=-vAI7RSPxOA
 
 Note
 - On the fragment xml resource file, make sure the height (and/or width) is set to wrap content, so it doesn't take an entire screen to manage the elements
@@ -1499,12 +1473,16 @@ Note
 - Need to implement and interface which will be extended by the activity that uses the fragment
 - Need to also create onAttach()
 
+Create a new fragment by `ctrl+N` new Fragment, beneath the option for choosing a new Activity.
+
 In the fragment code
 ```java
 public interface FragmentListener {
     void onInputSent();
 }
 ```
+
+The full fragment code, which includes the interface which the activity will use
 
 ```java
 public class FragmentX extends Fragment {
@@ -1513,6 +1491,11 @@ public class FragmentX extends Fragment {
     
     // initialize elements
     View widget;
+
+    // create interface
+    public interface FragmentListener {
+        void onInputSent();
+    }
 
     // note that there is onCreate -> onCreateView
     @Nullable
@@ -1529,10 +1512,16 @@ public class FragmentX extends Fragment {
 
         return view
     }
+
+    @Override
+    public void onVoidCreated(...) {
+        // all views have been created, they are now accessible
+    }
 }
 ```
 
 Need to attach fragment to the activity
+
 ```java
 @Override
 public void onAttach(Context context) {
@@ -1555,18 +1544,32 @@ On the main activity hosting the fragment
 
 ```java
 {
-    viewPager = findViewById(R.id.container);
-    setupViewPager(viewPager);
+    // create intsance of the fragments
+    FragmentX fragmentX = new FragmentX();
+    ...
 
-    // set pager section
-    viewPager.setCurrentItem(2);
-}   
-
-private void setupViewPager(ViewPager viewPager) {
-    SectionsStatePageAdapter adapter = new ...
+    // add in the fragment to the container in the activity
+    getSupportFragmentManager().beginTransaction()
+        .replace(R.id.container_x, fragmentX)
+        .commit();
 }
-
 ```
+
+
+// ```java
+// {
+//     viewPager = findViewById(R.id.container);
+//     setupViewPager(viewPager);
+
+//     // set pager section
+//     viewPager.setCurrentItem(2);
+// }   
+
+// private void setupViewPager(ViewPager viewPager) {
+//     SectionsStatePageAdapter adapter = new ...
+// }
+
+// ```
 
 <!-- ------ -->
 <!-- Videos -->
@@ -2011,6 +2014,40 @@ android {
 
 ### 3rd Party Packages
 
-### Plotting
+**Plotting**
 https://stackoverflow.com/questions/9741300/charts-for-android
 https://github.com/PhilJay/MPAndroidChart
+
+## Android Studio
+
+### Hotkeys
+- `ctrl + I` = auto fill required methods
+- `ctrl + space` = see what arguments are needed
+- `ctrl + p` = get information about variable
+
+### Renaming Project
+1. Close Android Studio
+2. Change project root directory name
+3. Open Android Studio
+4. Open the project (not from local history but by browsing to it)
+5. Clean project
+
+Found here: https://stackoverflow.com/questions/18276872/change-project-name-on-android-studio
+
+Open source android projects: https://github.com/pcqpcq/open-source-android-apps 
+
+### Gradle
+
+If you exceed 64K references and calls in an app
+
+```xml
+defaultConfig {
+    multiDexEnabled true
+}
+
+...
+
+dependencies {
+    ...
+    compile: 'com.android.support:multidex:1.0.1'
+}

@@ -241,9 +241,11 @@ Always use the -E flag (or -r) to guarantee use of extended regular expression.
 ```bash
 # lines
 sed 'X,$[pd]' $file # $ is the last line
+sed '/REGEX/,/REGEX/' $file # range of lines between regex
 
-# regex
+# deleting
 sed '/REGEX/d' $file
+sed '/REGEX/1d' $file # reverse the deletion on the regex file
 
 # change
 sed '/REGEX/c change this entire ilne' $file
