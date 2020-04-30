@@ -20,3 +20,16 @@ Create _Sidebar.md
 Commit and push back to GitHub
 This process is a pain in the ass. I’m surprised this “gollum” wiki has any acceptance.
 > Also: **_Sidebar.md is therefore global for all pages. I would have to organize my wiki into folders, so I can define different sidebars for different pages.**
+
+### Removing default beep
+
+https://perltech.blogspot.com/2017/11/disabling-terminal-bell-in-windows.html
+
+1. Open Control Panel.
+2. Select Hardware and Sound.
+3. Select Sound.
+4. Move to Sounds Tab.
+5. Move to "Default Beep" within the Program Events box.
+6. Highlight it by clicking, and select the Sounds dropdown.
+7. Select (none).
+8. Press OK.

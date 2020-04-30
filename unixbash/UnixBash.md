@@ -183,6 +183,127 @@ opts=(getopt -o a::b:cde --long file::,name:,help -- "@")
 eval set -- "$opts"
 ```
 
+<!-- ----------------------------------------------------------------- -->
+<!-- ----------------------------------------------------------------- -->
+<!-- ----------------------------------------------------------------- -->
+
+## AWK
+
+```bash
+awk -F, \
+'
+[$1] ~ /REGEX/
+BEGIN{
+  # CODE, happens only once at the beginning
+}
+
+{# CODE, occurs per line}
+
+END{
+  # CODE, happens only at the end of the program, good for summaries
+}' < file
+```
+
+8 keywords, you do not need to use $, if so, they will expand to the value underlying them
+
+So $NF, if NF=4, turns to $4, which is the last field in the data
+
+[Global Parameters](https://www.thegeekstuff.com/2010/01/8-powerful-awk-built-in-variables-fs-ofs-rs-ors-nr-nf-filename-fnr/)
+1. FS = field seperator, can also use -F ":" instead as command argument
+2. OFS = output field seperator
+3. RS = record seperator, determines what is a new row (\n)
+4. ORS = output record seperator
+5. NR = number of records, rows
+6. NF = number of fields, columns
+7. FILENAME = name of the input file
+8. FNR = number of records relative to the input file (if doing multiple files at once)
+
+### Conditions
+```bash
+{
+  if (condition) {
+    commands
+  }
+  else {
+    commands
+  }
+}
+```
+
+## Sed
+
+Great tutorial on sed: https://www.tutorialspoint.com/unix/unix-regular-expressions.htm
+
+supress printing each line using `-n`, and p will print only selections. use `-e` to chain multiple commands
+
+Always use the -E flag (or -r) to guarantee use of extended regular expression.
+
+```bash
+# lines
+sed 'X,$[pd]' $file # $ is the last line
+
+# regex
+sed '/REGEX/d' $file
+
+# change
+sed '/REGEX/c change this entire ilne' $file
+
+# quit, exit status is X after q
+sed '/REGEX/qX ' $file
+
+# inserting above or below
+sed '/REGEX/ [ai] [substitution]' $file
+
+# regex substitution
+sed '/REGEX/  s/REGEX/[substitution]/[pg]' $file
+
+# capture groups. needs the -r or -E (similar to grep) flag
+sed -r '/REGEX/  s/(REGEX)/[\1\2\3]/[pg]' $file
+
+# performing system operations
+sed '/REGEX/e ...;' $file
+sed '/REGEX/e echo "EOW";' $file # this will act like an insert
+
+# updating
+sed -i.backup '' $file # will keep a copy of $file.backup
+```
+
+RULES
+- For `s//&` use & as what was captured
+
+Character Classes
+- `[[:space:]]`
+- `[[:blank:]]`
+- `[[:alnum:]]`
+- `[[:alpha:]]`
+- `[[:digit:]]`
+- `\d` doesn't work
+- `\w` works
+
+Adding a new line at end of file
+```bash
+sed -i -e '$a\' file
+```
+
+Tabs are not seen, must use bash string literal syntax
+```bash
+sed $'s/\t//g' file.txt 
+```
+
+## GREP
+
+`grep -P` uses perl REGEX, which can see tabs \t
+`grep -E` uses extended REGEX, however, \t is unknown
+
+or use `$(printf '\t')` or `$'\t'`
+
+This is also true for sed
+
+not a problem for awk
+
+<!-- ----------------------------------------------------------------- -->
+<!-- ----------------------------------------------------------------- -->
+<!-- ----------------------------------------------------------------- -->
 ## Passing variables from functions
 
 ```bash
