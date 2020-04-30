@@ -241,7 +241,14 @@ Always use the -E flag (or -r) to guarantee use of extended regular expression.
 ```bash
 # lines
 sed 'X,$[pd]' $file # $ is the last line
-sed '/REGEX/,/REGEX/' $file # range of lines between regex
+sed '/REGEX/,/REGEX/d' $file # range of lines between regex
+sed '/REGEX/,/REGEX/!d' $file # range of lines NOT between regex
+sed '/REGEX/,/REGEX/{ 
+  s/REGEX/[substitution]/g
+  s/REGEX/[substitution]/g
+  s/REGEX/[substitution]/g
+  ... # as many as needed
+}
 
 # deleting
 sed '/REGEX/d' $file
