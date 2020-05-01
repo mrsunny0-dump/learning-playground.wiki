@@ -60,3 +60,11 @@ Goes back to a previous state, or unstages the current files
 
 **Checkout**
 
+## Stash
+git stash list
+
+git stash show
+
+git stash drop id
+
+git stash clear

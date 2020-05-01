@@ -42,6 +42,11 @@ http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html
 Note, when working with files, default to using `"$X"` when expanding file variables 
 
 <!-- ----------- -->
+<!-- Echo -->
+<!-- ----------- -->
+### While loops
+
+<!-- ----------- -->
 <!-- While loops -->
 <!-- ----------- -->
 ### While loops
@@ -189,6 +194,54 @@ eval set -- "$opts"
 
 ## AWK
 
+Syntax
+
+```bash
+awk '/REGEX/ {}'
+
+awk '$1 ~ /REGEX/ {}'
+
+# set the field seperator first, then split and match
+# the regex cannot be done without the field seperator first,
+# rather than initializing in the BEGIN{}
+awk -F, '$1 !~ /REGEX/ {}'
+
+awk 'BEGIN{} {} END{}'
+
+awk -F, 'BEGIN{} {} END{}'
+
+# quote the field seperator
+awk 'BEGIN{FS=","} {} END{}'
+
+# perform a bash script in awk
+awk 'BEGIN{FS=","} {
+  system("")
+} END{}'
+
+# commenting
+awk 'BEGIN{FS=","} {
+  # 
+} END{}'
+
+
+# using a local variable in an awk script
+# note that awk is in single quotes, and is not escaping the variable
+# this is useful for getopts arguments passing for input parameters
+
+awk -v D="$DIVIDER" -v L=...'
+BEGIN {
+    COUNT=0
+}
+{
+    COUNT+=$5
+}
+END {
+    print COUNT/D
+}
+'
+
+```
+
 ```bash
 awk -F, \
 '
@@ -309,6 +362,18 @@ or use `$(printf '\t')` or `$'\t'`
 This is also true for sed
 
 not a problem for awk
+
+```bash
+# using variables, need double quotes
+ls -l $LOCATION | grep -E "^[^d].*${EXTENSION}"
+
+# if variable holds any characters that can be interpreted, use the -F command for literal
+var="..."
+grep -F "$var"
+```
+
+## STAT
+
 
 <!-- ----------------------------------------------------------------- -->
 <!-- ----------------------------------------------------------------- -->
