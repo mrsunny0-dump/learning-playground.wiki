@@ -32,6 +32,16 @@ Resources
 }
 ```
 
+Because of the clip-path, it breaks all overflow: hidden, must round corners if they are being overflowed by clip-path
+
+```scss
+{
+    clip-path: ...
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+```
+
 Centering boxes
 ```css
 .text-box {
@@ -49,7 +59,13 @@ Centering boxes
 <!-- Background Images -->
 <!-- ----------------- -->
 ### Animations
+
 Animations
+
+Animations only work for block and inline-block elements
+
+Note that inline-blocks take up the width of the largest child, so this is useful for horizontal lines or boxes
+
 - At most do two animations at once
 - `opacity` and `transform`
 - `transition` are done on the parent element that is being transitioned for pseudo-classes
@@ -87,6 +103,10 @@ Add to CSS
     animation-iteration-count: 3;
 }
 ```
+
+Animations that have transforms, which shake a little bit, should have
+
+backface-visibility: hidden;
 
 <!-- ----------------- -->
 <!-- Background Images -->
@@ -148,6 +168,8 @@ A mixture of both block and inline, where the space it takes up is based on its 
 <!-- ----------------- -->
 ### Positioning
 
+Differences between position, display, and float: https://medium.com/@mautayro/understanding-css-position-display-float-87f9727334b2
+
 **Relative**
 
 Places an element relative to the location declared in the HTMl
@@ -167,6 +189,8 @@ So E1 E2 E3, and E2 is absolute, it just looks like E1 and E3, with E2 positione
 This means the parent element has a hard time bounding their children, and if all elements are absolute, the parent dimensions collapse to 0
 
 To fix this, give the parent element a height and width that matches the sum of their children dimensions
+
+Absolutes can be embedded in other absolutes, position relative is not necessarily needed, it just needs to be specified
 
 **Fixed Positioning**
 
@@ -260,6 +284,17 @@ Need to make sure the parent element has a transition statement, have a time del
 }
 ```
 
+Can only have one transformation at a time
+
+transform: ABC
+
+then in a child 
+
+{
+    transofmr: XYZ
+}
+
+It will only have transform of XYZ
 
 
 <!-- ----------------- -->
@@ -315,10 +350,26 @@ html {
 }
 ```
 
+**Adjacent sibling selector**
+
+Immediate sibling
+
+.element + .element {
+
+}
+
+General sibling selector
+
+.element ~ .element {
+    
+}
+
 <!-- ----------------- -->
 <!-- Pseudoclasses -->
 <!-- ----------------- -->
 ### Pseudo-classes
+
+Measures state
 
 [List of pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 
@@ -337,6 +388,27 @@ html {
 
 - `::last-child`
 
+
+For objects embedded in another object, like a circle in a circle, it is easier to use a psuedo element of after and create a new one from the first one
+
+Or an offest shadow
+
+Must have these two properties
+
+```scss
+content: "";
+display: block;
+```
+
+```scss
+&::after {
+    content: "";
+    display: block;
+    height: 2rem;
+    width: 2rem;
+}
+```
+
 <!-- ----------------- -->
 <!-- Utility-classes -->
 <!-- ----------------- -->
@@ -345,6 +417,7 @@ html {
 A simple goal is to transform the child elements, like centering, such as 
 
 text-align: center
+
 
 <!-- ----------------- -->
 <!-- Psuedo-elements -->
@@ -711,6 +784,8 @@ Partial sass files named with underscore
 ```
 
 
+Utility classes should always be important, to override other despite their lack of specificity
+
 **Importing**
 
 Note that imports do not need _ or .scss prefix/suffix
@@ -832,6 +907,8 @@ Rarely is there a box shadow in the x direction
 
 Image dimensiosn should be in percentage
 
+Images are inline elements, so they can be effected with text-align, no need for absolute positioning or margin: 0 auto;
+
 ```scss
 .element {
     width: 55%;
@@ -857,6 +934,13 @@ background-blend-mode - on the parent element, how the image blends in. These ar
     - color
     - color-burn
     - color-dodge
+
+background-blend-mode
+
+
+There are atually literal filters
+
+filter
 
 ```scss
 .image {
@@ -912,10 +996,100 @@ ul {
 }
 ```
 
+<!-- --------------- -->
+<!-- Figures -->
+<!-- --------------- -->
+
+figure
+
+image and caption
+
+Use as float
+
+Use shape-outside
+
+shape-outside: circle();
+
+shape-outside: circle(50% at 50% 50%);
+
+shape-outside needs to be float and a dimension associated to it
+
+
+<figure></figure>
+
+<element>
+
+element will float around the figure
+
+When working with figures, do transform and not mess with margins or padding
+
+
+<!-- --------------- -->
+<!-- Buttons -->
+<!-- --------------- -->
+### Videos
+```html
+<div class="bg-video">
+    <video class="bg-video__content">
+        <source src="img/video.mp4" type="video/mp4">
+        <source src="img/video.webm" type="video/webm">
+    </video>
+</div>
+
+<video class="bg-video__content" autoplay muted loop>
+    <source src="img/video.mp4" type="video/mp4">
+    <source src="img/video.webm" type="video/webm">
+    Your browser is not supported
+</video>
+```
+
+To cover use
+
+object-fit: cover;
+
+similar to background images: background-size: cover;
+
+Fill the entire parent, but fit in the apsect ratio
+
+To fit within margin, use over-flow hidden overflow: hidden;
+
+<!-- --------------- -->
+<!-- Buttons -->
+<!-- --------------- -->
+### Forms
+
+You cannot style your own form radio button, need to make your own
+
+
+Forms do not naturally inherit typography properties
+
+there are :placeholder-shown 
+
+always create form groups with input and label, label always coming second, with unique names, unless radio
+
+What you can do is hide the input, stil show the label, and create your own input. Hiding the input has no effect and will be okay submitting the data as long as the label is pressed
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
 ## Hacks
+
+<!-- --------------- -->
+<!-- Buttons -->
+<!-- --------------- -->
+### Visibility
+
+Visibility:hidden- this property will hide the element but it will occupy the space.
+Display:none- it will hide the element and this will allow other elements to sit in the space.
+Opacity:0- this property is used to make the element transparent.
+
+<!-- --------------- -->
+<!-- Buttons -->
+<!-- --------------- -->
+### Buttons 
+
+Buttons should be styled as <a href> because they are inline elements like text, which conform to text styling
+
 
 <!-- --------------- -->
 <!-- Color Functions -->
@@ -950,7 +1124,6 @@ html {
 <!-- --------------- -->
 <!-- Color Functions -->
 <!-- --------------- -->
-
 ### Layouts
 
 **Widths**
@@ -967,9 +1140,55 @@ html {
 ```scss
 .center {
     // left and right margin are the same
+    position: relative
     margin: 0 auto;
 }
 ```
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Centering
+
+**Inline & Inline-Blocks**
+```scss
+e.{
+    text-align: center
+}
+```
+
+**Absolute**
+
+```scss
+&__cta {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    width: 90% // specify width so it doesn't just wrap around its children
+}
+```
+
+If absolute has embedded elements, use the text-align
+
+**Relative**
+
+```scss
+.e{
+    margin: 0 auto;
+}
+```
+
+**Floats**
+
+```scss
+.e{
+    top: 50%;
+    left: 50%;
+    margin-top: -50%; 
+    margin-left: -50%; 
+}
+
+
 
 <!-- --------------- -->
 <!-- Color Functions -->
@@ -1023,6 +1242,94 @@ If making an array of elements with spacing, no spacing on the last trailing ele
 }
 ```
 
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Gradients
+
+solid gradient
+
+DIR
+- bottom let right
+- 105deg
+
+    background-image: linear-gradient(
+        105deg,
+        rgba($color-white, 0.9) 0%,
+        rgba($color-black, 0.9) 20%,
+        orangered 50%), 
+        url(../img/nat-10.jpg);
+
+linear-gradient(
+    direction,
+    color %,
+    color %,
+    color %,...
+)
+
+This can also help cut shapes, like clip-path
+
+background-image: linear-gradient(
+    105deg,
+    rgba($color-white, 0.9) 0%,
+    rgba($color-white, 0.9) 50%,
+    orangered 50%), 
+    url(../img/nat-10.jpg);
+
+    background-image: linear-gradient(
+        105deg,
+        rgba($color-white, 0.9) 0%,
+        rgba($color-white, 0.9) 50%,
+        transparent 50%),
+        url(../img/nat-10.jpg);
+
+
+```scss
+{
+    background-image: linear-gradient(DIR color, color)
+    background-image: linear-gradient(DIR color, DIR color)
+}
+```
+
+<!-- -------------- -->
+<!-- Text Gradients -->
+<!-- -------------- -->
+### Forms
+
+Input of forms do not inherit their font-family, they have default font in browser. Inherit the font family from html
+
+font-family: inherit
+
+Remove focus pseudo class :focus{}
+
+:focus {
+    outline: none
+}
+
+Display inputs as blocks
+
+To modify the placeholder, need a webkit
+
+    &::-webkit-input-placeholder {
+        
+    }
+
+pseudoelement
+
+inherit color: inherit
+
+Typography needs to be inherited
+
+When the input is shown
+
+&__input::placeholder-shown {
+    
+}
+
+Buttons also come with their default style. Cannot use a href for button navigation
+
+remove border styling
+
 <!-- -------------- -->
 <!-- Text Gradients -->
 <!-- -------------- -->
@@ -1062,6 +1369,27 @@ Within CSS nested structure, access the :hover for the child element you want, t
 
 }
 ```
+
+<!-- -------------- -->
+<!-- Text Gradients -->
+<!-- -------------- -->
+### Overlaps
+
+If there are overlaps, and using z-index, background-color also takes up space and may push elements off. Do not use background-color and make transparent.
+
+Overflow-hidden, great if your parent element has margins on the page
+
+background-image: cover
+
+object-fit: cover
+
+
+<!-- -------------- -->
+<!-- Text Gradients -->
+<!-- -------------- -->
+### Buggy Animations
+
+backface-visibility: hidden;
     
 
 <!-- ---- -->
@@ -1099,3 +1427,8 @@ type out lorem = blind text
 
  start with .class, then div
  for other elements, type that element, then immediately follow with a period and tab to complete
+
+ 
+ ## Useful Source Material
+
+ https://coverr.co/

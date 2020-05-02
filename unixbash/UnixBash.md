@@ -1,16 +1,66 @@
 # BASH
 
-<!-- ------- -->
+<!-- ----- -->
 <!-- REGEX -->
-<!-- ------- -->
-### Regex Notes
+<!-- ----- -->
+## Regex Notes
+
+https://en.wikipedia.org/wiki/Regular_expression#Syntax
 
 A full list of regex commands:
 
 **Standards**
 - Globbing uses an entirely different (and overlapping) characters than regex.
 - POSIX and BRE (basic regular expression) require metacharacters to be escaped with `\(` `\{`. 
+- Perl standard, many coding languages adopt the Perl standard, which is basically ERE
 - ERE (extended regular expression) does not.
+
+**Extended**
+- Require the `-E` extension
+- `?`, `+` and `|`
+- Metacharacters do not need to be escaped, such as `{}` or `()`
+
+**Spacing**
+- `[[:space:]]` = any horizontal spacing, such as tabs and space 
+- `[[:blank:]]` = any horizontal and vertical spacing, such as tabs and newlines
+- `\s` = horizontal spacing
+- ` ` = horizontal spacing 
+
+**Character Classes**
+
+Note that character classes are in single quotes, but to use, require double brackets to be used in the character range `[]`. Note that these character classes are POSIX compliant, which means most regex interpreters use them, and they do not have the added hassle of escape characters.
+
+For example
+
+```bash
+# searchs for a alum followed by ab
+[[:alum:]ab]
+
+# searches for uppercase letters following, as well as the original abc
+[[:upper:]abc]
+```
+
+| POSIX      | Non-standard | Perl/Tcl | ASCII                               | Description                                |
+|------------|--------------|----------|-------------------------------------|--------------------------------------------|
+|            | [:ascii:]    |          | [\x00-\x7F]                         | ASCII characters                           |
+| [:alnum:]  |              |          | [A-Za-z0-9]                         | Alphanumeric characters                    |
+|            | [:word:]     | \w       | [A-Za-z0-9_]                        | Alphanumeric characters plus "_"           |
+|            |              | \W       | [^A-Za-z0-9_]                       | Non-word characters                        |
+| [:alpha:]  |              |          | [A-Za-z]                            | Alphabetic characters                      |
+| [:blank:]  |              |          | [ \t]                               | Space and tab                              |
+|            |              | \b       | (?<=\W)(?=\w)\|(?<=\w)(?=\W)        | Word boundaries                            |
+|            |              |          | (?<=\W)(?=\W)\|(?<=\w)(?=\w)        | Non-word boundaries                        |
+| [:cntrl:]  |              |          | [\x00-\x1F\x7F]                     | Control characters                         |
+| [:digit:]  |              | \d       | [0-9]                               | Digits                                     |
+|            |              | \D       | [^0-9]                              | Non-digits                                 |
+| [:graph:]  |              |          | [\x21-\x7E]                         | Visible characters                         |
+| [:lower:]  |              |          | [a-z]                               | Lowercase letters                          |
+| [:print:]  |              |          | [\x20-\x7E]                         | Visible characters and the space character |
+| [:punct:]  |              |          | [][!"#$%&'()*+,./:;<=>?@\^_`{\|}~-] | Punctuation characters                     |
+| [:space:]  |              | \s       | [ \t\r\n\v\f]                       | Whitespace characters                      |
+|            |              | \S       | [^ \t\r\n\v\f]                      | Non-whitespace characters                  |
+| [:upper:]  |              |          | [A-Z]                               | Uppercase letters                          |
+| [:xdigit:] |              |          | [A-Fa-f0-9]                         | Hexadecimal digits                         |
 
 **Strange Quirks**
 - `grep` does not use the extended list of metacharacters, unless flagged with a `-E`
@@ -18,11 +68,17 @@ A full list of regex commands:
 - regex pattern extraction normally uses \( \), but can be avoided if using the extended list of characters with the -E flag
 - awk and perl automatically use the extended list of regex metacharacters
 - `[[:blank:]]` and its alternatives are called character classes
+- Character list `[]` require that metacharacters be placed first
+
+<!-- ----------------------------------------------------------------- -->
+<!-- Fun links -->
+<!-- ----------------------------------------------------------------- -->
+## BASH Commands
 
 <!-- ------- -->
 <!-- WebView -->
 <!-- ------- -->
-### If statements
+### If Statements
 
 **Syntax**
 
@@ -122,6 +178,23 @@ grep -E" for ERE, and "grep -G" for BRE (the default), and "grep -P" for Perl re
 ### AWK
 
 ### SED
+
+**Syntax**
+
+sed '[address]s/PATTERN/REPLACEMENT/flag`
+
+- address = regular expression specifying which lines to replace, can be a range using `,`
+- PATTERN = POSIX compliant regex, not that extended metacharacters are unknown by default
+- REPLACEMENT
+- flag 
+  - `#` = number, specifying which number in the replacement should be replaced, default is 1 (the first)
+  - `g` = global
+  - `p` = print
+  - `w` = write to a file 
+
+**Quirks**
+
+Symbols such as `+`, `?`, `{}`, `()`, do not work unless escaped with `\`. However, using the `-E` flag for the extended metacharacters allow them to be used without escaping 
 
 <!-- ----------------------------------------------------------------- -->
 <!-- Fun links -->
