@@ -9,3 +9,17 @@ https://www.auslogics.com/en/articles/stop-skype-running-background-windows-10/
 1. Windows logo key + R -> Type msconfig.exe into the Run box -> Enter.
 2. System Configuration -> Go to the Startup tab -> Find the list of Windows Startup applications -> Search for Skype -> Uncheck it -> Apply -> OK.
 3. Restart your computer.
+
+
+### Terminal
+
+https://devblogs.microsoft.com/commandline/windows-terminal-preview-v0-10-release/
+
+https://devblogs.microsoft.com/commandline/windows-terminal-preview-v0-10-release/
+
+new in version 1 are the key bindings
+
+```json
+{"keys": ["ctrl+shift+right"], "command": {"action": "splitPane", "split": "vertical", "splitMode": "duplicate"}},
+{"keys": ["ctrl+shift+down"], "command": {"action": "splitPane", "split": "horizontal", "splitMode": "duplicate"}},
+```

@@ -1,5 +1,7 @@
 # HTML & CSS
 
+Ton of resources: http://codingheroes.io/resources/
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
@@ -53,6 +55,12 @@ Animations
 - `transition` are done on the parent element that is being transitioned for pseudo-classes
 - `animation-fill-mode: backwards;` animations are done as the initial condition, especially useful for transitions into the screen, where elements should not appear first
 
+transition: type seconds timing;
+transition: all 0.5s ease;
+
+animation-name: moveInRight;
+animation-duration: 4s;
+animation-delay: 4s;
 
 Create animation function
 ```css
@@ -120,9 +128,154 @@ html {
 ```
 
 <!-- ----------------- -->
+<!-- Blocks -->
+<!-- ----------------- -->
+### Blocks
+
+**Blocks**
+
+Default, each element takes it's own block, which is a row on the canvas
+
+**Inline**
+
+Each element will take its space on the same row, but the block model doesn't work on it. Typically used for text, so text-center can work on it
+
+**Inline Block**
+A mixture of both block and inline, where the space it takes up is based on its contents, but has the block model on it. Treated as text as well, so text-align also work
+
+<!-- ----------------- -->
+<!-- Positioning -->
+<!-- ----------------- -->
+### Positioning
+
+**Relative**
+
+Places an element relative to the location declared in the HTMl
+
+**Absolute**
+
+Good if elements need to overlap, in a common parent element
+
+Good if images need to be overlapped. Positioned according to the reference, or the first parent it encounters that has its dimension and position set. Typically, the parent element will be relative
+
+Absolute positions fit to their width, so give width: 100%;
+
+Taken out of the natural form of layout, the css does not use them to reference other objects with their widths and heights, even if you give them a width and height.
+
+So E1 E2 E3, and E2 is absolute, it just looks like E1 and E3, with E2 positioned in absolute and showing up depending on z-order
+
+This means the parent element has a hard time bounding their children, and if all elements are absolute, the parent dimensions collapse to 0
+
+To fix this, give the parent element a height and width that matches the sum of their children dimensions
+
+**Fixed Positioning**
+
+**Static**
+
+**Sticky**
+
+floats are positioned relative to their parent element. Absolute positions appear in a precise place, regardless of what other elements there might be.
+
+<!-- ----------------- -->
+<!-- Positioning -->
+<!-- ----------------- -->
+### Floats and Flexbox
+
+**Floats**
+
+**Flexbox**
+
+**CSS Grid**
+
+<!-- ----------------- -->
+<!-- Typography -->
+<!-- ----------------- -->
+### Typography
+
+- letter-spacing: units
+- text-shadow: unit unit unit rgba()
+- font-size: 1.6rem;
+- font-weight: 700;
+- text-transform: uppercase;
+- border-bottom: unit solid color:
+- box-shadow: x-unit y-unit blur-unit color
+
+Treating multi-line texts as seperate entities when they are in a new line, use
+
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+
+This is especially important for left and right padding, which should be applied for each new line
+
+**Icons**
+Linea free icon set
+
+
+Download and put in css icon and font folder
+https://linea.io/
+
+https://github.com/linea-io/Linea-Iconset
+
+has a CDN
+
+https://iconify.design/icon-sets/simple-line-icons/
+
+use the <i class=><> for conventional for accessing elements 
+
+Icons can be treated as text, so increase font size and stuff
+
+<!-- ----------------- -->
+<!-- Transformations -->
+<!-- ----------------- -->
+### Transformations
+
+- skew[XY], units in deg
+- rotate[XYZ](deg)
+  - Need to handle perspective on the parent
+  
+- translate[XY]
+- scale[XY]
+
+**Rotate**
+perspective: 150rem; <- really big number
+-moz-perspective: 150rem;
+
+transform: rotateY(180deg)
+
+
+If rotating to show an object in the back, backface-visibility: hidden
+
+Need to make sure the parent element has a transition statement, have a time delay for the effect
+
+- all
+- transform
+
+```scss
+{
+    transition: all .2s;
+
+    &:hover {
+        transform: skewY(2deg);
+    }
+}
+```
+
+
+
+<!-- ----------------- -->
 <!-- Background Images -->
 <!-- ----------------- -->
 ### Inheritance
+
+**Direct child** 
+
+```css
+element > * {
+
+}
+```
+
+
 
 text are inhereted
 
@@ -171,13 +324,27 @@ html {
 
 - `:not(:last-child)` = ignoring a list of elements in a container
 - `:after` = good for stylistic effects
+- `:hover`
+- `:active`
+- `:visited`
+- `:first-child`
+- `:nth-child`
 
 <!-- ----------------- -->
 <!-- Psuedo-elements -->
 <!-- ----------------- -->
-### Pseudo-classes
+### Pseudo-elements
 
 - `::last-child`
+
+<!-- ----------------- -->
+<!-- Utility-classes -->
+<!-- ----------------- -->
+### Utility classes
+
+A simple goal is to transform the child elements, like centering, such as 
+
+text-align: center
 
 <!-- ----------------- -->
 <!-- Psuedo-elements -->
@@ -488,6 +655,10 @@ $gutter-horizontal: 6rem;
 }
 ```
 
+### Flex Box
+
+### CSS Grid
+
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
@@ -503,7 +674,7 @@ Partial sass files named with underscore
   - `_base.scss` = contains * html and body tags, which govern the overall document settings
   - `_typogrpahy.scss` = things like heading-primaries (subjective), additions 
   - `_animations.scss` = includes @keyframes calls
-  - `_utilities.scss`
+  - `_utilities.scss` = like centering generic elements, or spacing, so they can be swapped when needed
 - abstracts
   - `_variables.scss`
   - `_mixins_scss`
@@ -514,9 +685,30 @@ Partial sass files named with underscore
   - things like headers (not a component, it makes up a fragment of the layout)
 - pages
   - `_home.scss`
+    - This will contain all section-headers `<section>` which governs that block of code css
+    - Over placement and possibly background images of each section 
 - themes
 - vendors
 
+**Utilities**
+
+```scss
+.u-center-text {
+    text-align: center;
+}
+
+.u-margin-bottom-big {
+    margin-bottom: 8rem;
+}
+
+.u-margin-bottom-medium {
+    margin-bottom: 4rem;
+}
+
+.u-margin-bottom-small {
+    margin-bottom: 1.5rem;
+}
+```
 
 
 **Importing**
@@ -534,7 +726,7 @@ Note that imports do not need _ or .scss prefix/suffix
 
 http://getbem.com/
 
-Naming convention for Block Element Model
+Naming convention for Block Element Model, note that naming is heirarchical, that block name is repeated per -- and __
 
 ```html
 <form class="form form--theme-xmas form--simple">
@@ -562,9 +754,163 @@ Can contain dashes
 
 Take the name of the block and append two underscores __
 
+No two __ should be nested in the same element
+
 **Modifiers**
 
 Take the name with the element (if included) and append two dashes --
+
+There could be more than one -- in an element
+
+
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### EMMET
+
+.write
+element.write
+
+element.write>(.child)
+
+<!-- -------------------------------------------------------- -->
+<!-- ELEMENTS -->
+<!-- -------------------------------------------------------- -->
+## Elements
+
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Blocks
+
+outline: 1.5rem solid $color-primary;
+outline-offset: 2rem;
+
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Glyph symbols
+https://css-tricks.com/snippets/html/glyphs/
+
+- &rarr;
+
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Buttons
+```scss
+.btn-text {
+    &:link,
+    &:visited {
+        font-size: $default-font-size;
+        color: $color-primary;
+        display: inline-block;
+        text-decoration: none;
+        border-bottom: 1px solid $color-primary;
+        padding: 3px;
+        transition: all .2s;
+    }
+    &:hover {
+        background-color: $color-primary;
+        color: white;
+        box-shadow: 0 1rem 2rem rgba($color-black, 0.2);
+        transform: translateY(-2px);
+    }
+    &:active {
+        box-shadow: 0 1rem 2rem rgba($color-black, 0.2);
+        transform: translateY(0);
+    }
+}
+```
+
+<!-- --------------- -->
+<!-- Images -->
+<!-- --------------- -->
+### Images
+
+Rarely is there a box shadow in the x direction
+
+Image dimensiosn should be in percentage
+
+```scss
+.element {
+    width: 55%;
+    box-shadow: 0 1.5rem 4rem rgba($color-black, .4);
+    border-radius: 2px;
+}
+```
+
+Cropping images within a parent, maybe because the parent has rounded images or is of a different dimension. Crop whatever overflows
+
+overflow: hidden;
+
+Background images
+
+background-image: linear-gradient(to right bottom, rgba(), rgba()), url(img);
+
+Note that this isn't true for background-color, counter-intuitive
+
+But images in the css, not in the html
+
+background-blend-mode - on the parent element, how the image blends in. These are basically like filters with an underlying image/color
+    - image
+    - color
+    - color-burn
+    - color-dodge
+
+```scss
+.image {
+    height: 95vh;
+    background-image: linear-gradient(
+        to right bottom, 
+        rgba($color-primary-light, 0.8),
+        rgba($color-primary-dark, 0.8)), 
+        url(../img/hero.jpg);
+    background-size: cover;
+    background-position: top;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 80%,
+        0 100%
+    );
+position: relative;
+}
+```
+
+May need to also use webkit for comptability
+
+```scss
+{
+    -webkit-clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 85%,
+        0 100%
+    );
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 85%,
+        0 100%
+    );
+}
+```
+
+<!-- --------------- -->
+<!-- Images -->
+<!-- --------------- -->
+### Lists
+
+```scss
+ul {
+    list-style: none;
+    width: 80%;
+    li {
+
+    }
+}
+```
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
@@ -662,10 +1008,68 @@ Steps
 @include clearfix 
 ```
 
+<!-- --------------- -->
+<!-- Color Functions -->
+<!-- --------------- -->
+### Not last child
+
+If making an array of elements with spacing, no spacing on the last trailing element, use :not() selector
+
+```scss
+{
+    &:not(:last-child) [
+        margin-bottom: 2rem;
+    ]
+}
+```
+
+<!-- -------------- -->
+<!-- Text Gradients -->
+<!-- -------------- -->
+### Text Gradients
+
+Need to use new feature, -webkit
+
+```scss
+element {
+    display: inline-block; 
+    background-image: linear-gradient(to right, $color-primary-light, $color-primary-dark);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+```
+
+<!-- -------------- -->
+<!-- Text Gradients -->
+<!-- -------------- -->
+### Child Elements NOT 
+
+Within CSS nested structure, access the :hover for the child element you want, then on the parent, use the :not pseudo-class to select all the other children elements not hovered
+
+```scss
+.parent {
+    // on the element
+    &__child {
+        &:hover{
+            // do something
+        }
+    }
+
+    // on the children element
+    &:hover &__child:not(:hover) {
+        // do something do all elements not hovered
+    }
+
+}
+```
+    
+
 <!-- ---- -->
 <!-- SEO -->
 <!-- ---- -->
-### SEO (Search Engine Optimization)
+### SEO 
+
+Search engine optimization
 
 Structure document 
 
@@ -690,6 +1094,8 @@ npm install
 `node-sass --save-dev`
 
 `Emmet` html package
+
+type out lorem = blind text
 
  start with .class, then div
  for other elements, type that element, then immediately follow with a period and tab to complete
