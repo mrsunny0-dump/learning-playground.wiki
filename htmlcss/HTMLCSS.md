@@ -168,6 +168,10 @@ A mixture of both block and inline, where the space it takes up is based on its 
 <!-- ----------------- -->
 ### Positioning
 
+**z-index**
+
+Only works for elements with position defined
+
 Differences between position, display, and float: https://medium.com/@mautayro/understanding-css-position-display-float-87f9727334b2
 
 **Relative**
@@ -193,6 +197,8 @@ To fix this, give the parent element a height and width that matches the sum of 
 Absolutes can be embedded in other absolutes, position relative is not necessarily needed, it just needs to be specified
 
 **Fixed Positioning**
+
+Like absolute, taken out of sizing context
 
 **Static**
 
@@ -996,6 +1002,39 @@ ul {
 }
 ```
 
+### Links
+
+Links have a pseudo class :link and :visited (default), and the other is &:hover and &:active. Transition between these two states 
+
+Make sure to convert to inline-blocks if you want to change padding and other position properties and animations
+
+```scss
+&__link {
+    &:link,
+    &:visited {
+        font-size: 3rem;
+        font-weight: 300;
+        padding: 1rem 2rem;
+        color: $color-white;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        background-image: linear-gradient(
+            120deg,
+            transparent 0%,
+            transparent 50%,
+            $color-white 50%
+        );
+        background-size: 100%;
+    }
+
+    &:hover,
+    &:active {
+        transform: translateX(-2px) scale(2);
+    }
+}
+```
+
 <!-- --------------- -->
 <!-- Figures -->
 <!-- --------------- -->
@@ -1247,7 +1286,7 @@ If making an array of elements with spacing, no spacing on the last trailing ele
 <!-- --------------- -->
 ### Gradients
 
-solid gradient
+**solid gradient**
 
 DIR
 - bottom let right
@@ -1289,6 +1328,44 @@ background-image: linear-gradient(
     background-image: linear-gradient(DIR color, color)
     background-image: linear-gradient(DIR color, DIR color)
 }
+```
+
+**Gradient Transitions**
+```scss
+&__link {
+    &:link,
+    &:visited {
+        font-size: 3rem;
+        font-weight: 300;
+        padding: 1rem 2rem;
+        color: $color-white;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        background-image: linear-gradient(120deg, orangered 0%, orangered 50%, $color-white 50%);
+
+        background-size: 200%; // <- set this to move gradient out of the screen
+        transition: all .4s;
+    }
+
+    &:hover,
+    &:active {
+        background-position: 100%; // <- change this to re position gradient
+    }
+}
+```
+
+**radial gradient**
+
+**Clip gradients**
+```scss
+background-image: linear-gradient(
+    120deg,
+    transparent 0%,
+    transparent 50%,
+    $color-white 50%
+);
+background-size: 100%;
 ```
 
 <!-- -------------- -->
