@@ -39,6 +39,19 @@ Wirelessly
 <!-- --------- -->
 ### Bluetooth
 
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<string>Connecting to BLE device</string>
+</plist>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<string>BLE connection</string>
+</plist>
+
+
 <!-- ------ -->
 <!-- Motion -->
 <!-- ------ -->
@@ -368,7 +381,7 @@ defaults.array(forKey: "String") as! [arrayType] // get arrays/dicts
 <!-- ----- -->
 <!-- Plist -->
 <!-- ----- -->
-### Plist
+### Datafile
 
 Find the path to save the file in the apps sandbox
 
@@ -916,6 +929,12 @@ override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: Inde
 }
 ```
 
+**Animating deselect**
+
+```swift
+tableView.deselectRow(at: indexPath, animated: true)
+```
+
 Getting the value of the actual UITableViewCell
 
 ```swift
@@ -1171,6 +1190,13 @@ searchBar.barTintColor = UIColor()
 <!-- Keyboard -->
 <!-- -------- -->
 ### Keyboard
+
+
+```swift
+// callback for removing keyboard
+let tap = UITapGestureRecognizer(target: self.view, action: #selector(UIView.endEditing))
+view.addGestureRecognizer(tap)
+```
 
 <!-- -------- -->
 <!-- User Dialog -->
