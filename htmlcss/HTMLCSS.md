@@ -78,6 +78,8 @@ Centering boxes
     hyphens: auto;
 } 
 
+text-align: justify
+
 **Columns**
 
 ```scss
@@ -106,6 +108,12 @@ line-height: 1;
 &times;
 &nbsp;
 &rarr;
+
+<!-- ----------------- -->
+<!-- Background Images -->
+<!-- ----------------- -->
+### Colors
+
 
 <!-- ----------------- -->
 <!-- Background Images -->
@@ -178,6 +186,17 @@ https://cubic-bezier.com/#.17,.67,.83,.67
 <!-- ----------------- -->
 ### Dimensions
 
+Standard dimension now for desktop is 1140px, or 114rem for 10px=1rem
+
+height 
+
+border-boxing: height and width is the 
+
+Standard Box Model = height and width of the content
+Border-box model = height and width of the entire container which includes border and padding
+
+box-sizing: border-box
+
 **Units**
 
 `em` 
@@ -217,7 +236,7 @@ height:auto, means the height will take whatever dimension of its children eleme
 <!-- ----------------- -->
 <!-- Blocks -->
 <!-- ----------------- -->
-### Blocks
+### Display Property
 
 **Blocks**
 
@@ -235,7 +254,25 @@ A mixture of both block and inline, where the space it takes up is based on its 
 <!-- ----------------- -->
 <!-- Positioning -->
 <!-- ----------------- -->
-### Positioning
+### Position Property
+
+All elements have static position, meaning no position really. Anything other than static is considered positioned.
+
+https://learnlayout.com/position.html
+
+Help flow chart: https://css-tricks.com/centering-css-complete-guide/
+
+Trick using relative and transform
+http://zerosixthree.se/vertical-align-anything-with-just-3-lines-of-css/
+```css
+.element {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+```
+
+Defined width, margin-left, margin-right: auto is centered
 
 Note: Setting the display property of an element only changes how the element is displayed, NOT what kind of element it is. So, an inline element with display: block; is not allowed to have other block elements inside it.
 
@@ -747,6 +784,67 @@ You need to wrap variables in the #{} to get out a value
 {
     width: calc((100% - #{$gutter-horizontal}) / 2);
 }        
+```
+
+<!-- -------------------------------------------------------- -->
+<!-- LOADING DEVICES -->
+<!-- -------------------------------------------------------- -->
+## Layout
+
+<!-- ----------------- -->
+<!-- Responsive Design -->
+<!-- ----------------- -->
+### Floats and Clearfix
+
+Not the use of the clearfix hack to move an element away from floats if its larger than its content of the float (so it doesn't get smushed)
+
+```html
+<div class="container">
+	<div class="blog-post">
+		awoehfo aihefo iaheofih
+	</div>
+	<div class="dummy-text">
+		awoehfo aihefo iaheofih
+	</div>
+	<div class="clearfix"></div>
+	<div class="footer">
+		awoehfo aihefo iaheofih
+	</div>
+</div>
+```
+
+```css
+.container {
+	max-width: 1140px;
+	height: 100vh;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.blog-post {
+	width: 75%;
+	height: 50vh;
+	background-color: red;
+	float: left;
+}
+
+.dummy-text {
+	float: left;
+	width: 25%;
+	height: 50vh;
+	background-color: blue;
+}
+
+.footer {
+	height: 50vh;
+	background-color: green;
+}
+
+.clearfix:after {
+	content: "";
+	display: table;
+	clear: both;
+}
 ```
 
 <!-- -------------------------------------------------------- -->
@@ -1288,6 +1386,8 @@ ul {
 Links have a pseudo class :link and :visited (default), and the other is &:hover and &:active. Transition between these two states 
 
 Make sure to convert to inline-blocks if you want to change padding and other position properties and animations
+
+Use _blank as "target" attribute to open to a new page
 
 ```scss
 &__link {
