@@ -58,6 +58,58 @@ Centering boxes
 <!-- ----------------- -->
 <!-- Background Images -->
 <!-- ----------------- -->
+### Typography
+
+&__text {
+    font-size: 1.4rem;
+    margin-bottom: 4rem;
+
+    -moz-column-count: 2;
+    -moz-column-gap: 4rem;
+    -moz-column-rule: 1px solid $color-grey-light-2;
+
+    column-count: 2;
+    column-gap: 4rem;
+    column-rule: 1px solid $color-grey-light-2;
+
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+} 
+
+**Columns**
+
+```scss
+&__text {
+    font-size: 1.4rem;
+    margin-bottom: 4rem;
+
+    column-count: 2;
+    column-gap: 4rem;
+    column-rule: 1px solid $color-grey-light-2;
+} 
+```
+
+**Hyphens**
+
+Need language <html lang="en">
+
+hyphens: auto;
+
+**Escape Characters**
+
+For symbols that are actually larger than normal text, force their line-height to be 1
+
+line-height: 1;
+
+&times;
+&nbsp;
+&rarr;
+
+<!-- ----------------- -->
+<!-- Background Images -->
+<!-- ----------------- -->
 ### Animations
 
 Animations
@@ -108,6 +160,19 @@ Animations that have transforms, which shake a little bit, should have
 
 backface-visibility: hidden;
 
+**Transform origin**
+
+transform-origin: right/left, etc.
+
+Determines where the transformation point occurs
+
+
+**Custom Animation**
+
+https://easings.net/
+
+https://cubic-bezier.com/#.17,.67,.83,.67
+
 <!-- ----------------- -->
 <!-- Background Images -->
 <!-- ----------------- -->
@@ -147,6 +212,8 @@ html {
 }
 ```
 
+height:auto, means the height will take whatever dimension of its children elements
+
 <!-- ----------------- -->
 <!-- Blocks -->
 <!-- ----------------- -->
@@ -155,6 +222,8 @@ html {
 **Blocks**
 
 Default, each element takes it's own block, which is a row on the canvas
+
+Images should usually be as blocks
 
 **Inline**
 
@@ -167,6 +236,49 @@ A mixture of both block and inline, where the space it takes up is based on its 
 <!-- Positioning -->
 <!-- ----------------- -->
 ### Positioning
+
+Note: Setting the display property of an element only changes how the element is displayed, NOT what kind of element it is. So, an inline element with display: block; is not allowed to have other block elements inside it.
+
+**Top left position commands**
+position: relative;
+An element with position: relative; is positioned relative to its normal position.
+
+Setting the top, right, bottom, and left properties of a relatively-positioned element will cause it to be adjusted away from its normal position. Other content will not be adjusted to fit into any gap left by the element.
+
+**Margin 0 auto**
+Off the top of my head:
+
+The element must be block-level, e.g. display: block or display: table
+The element must not float
+The element must not have a fixed or absolute position1
+Off the top of other people's heads:
+
+The element must have a width that is not auto2
+Note that all of these conditions must be true of the element being centered for it to work.
+
+1 There is one exception to this: if your fixed or absolutely positioned element has left: 0; right: 0, it will center with auto margins.
+
+2 Technically, margin: 0 auto does work with an auto width, but the auto width takes precedence over the auto margins, and the auto margins are zeroed out as a result, making it seem as though they "don't work".
+
+**Floats**
+Must be relative positioned, can have absolute parent, but element that needs to float must specify relative
+
+**Overlapping display**
+
+height: 100vh;
+width: 100%;
+position: fixed;
+top: 0;
+right: 0;
+
+**Margin/Padding/Positioning**
+margin-top has to do with the element’s box model. it adds to its box model height.
+top has to do with its position, the offset. the offset leaves the box model’s height at the same value.
+
+**Overlays**
+Opactiy 0 
+Width 0,
+moves everything to an edge and its unseen
 
 **z-index**
 
@@ -205,6 +317,42 @@ Like absolute, taken out of sizing context
 **Sticky**
 
 floats are positioned relative to their parent element. Absolute positions appear in a precise place, regardless of what other elements there might be.
+
+**Display Table**
+
+Have two divs of different contents match the same height like a table
+```scss
+.parent{
+    // parent element must be table
+    display: table;
+} 
+
+&__left {
+    width: 33.3333333%;
+    display: table-cell;
+}
+
+&__right {
+    width: 66.66666667%;
+    display: table-cell;
+}
+```
+
+Vertically align tables with
+
+```scss
+{
+    display: table-cell;
+     vertical-align: middle;
+}
+```
+
+<!-- ----------------- -->
+<!-- Positioning -->
+<!-- ----------------- -->
+### Selectors
+
+https://www.w3schools.com/cssref/css_selectors.asp
 
 <!-- ----------------- -->
 <!-- Positioning -->
@@ -387,6 +535,8 @@ Measures state
 - `:first-child`
 - `:nth-child`
 
+&:target useful for popups if a button needs to click to an element that needs to appear
+
 <!-- ----------------- -->
 <!-- Psuedo-elements -->
 <!-- ----------------- -->
@@ -401,6 +551,9 @@ Or an offest shadow
 
 Must have these two properties
 
+content of none
+and a display type, block, in-line block, etc
+
 ```scss
 content: "";
 display: block;
@@ -414,6 +567,17 @@ display: block;
     width: 2rem;
 }
 ```
+
+**Removing original**
+
+Removing the original, while keeping the properties of the ::before and ::after class, use background-color to transparent on the element itself. Changing the dimension of the property will also change the ::before and ::after. So color is okay
+
+```scss
+    &__checkbox:checked + &__button &__icon {
+        background-color: transparent;
+    }
+```
+
 
 <!-- ----------------- -->
 <!-- Utility-classes -->
@@ -620,7 +784,124 @@ One dimensional row
 
 Two dimensional grid
 
+<!-- ----------------- -->
+<!-- Responsive Design -->
+<!-- ----------------- -->
+### Queries 
 
+Media queries
+
+Mobile first : min-width queries, ask if the viewport is smaller than a certain screen size
+Desktop  first: max-width queries, ask if the viewport is larger than a certain screen size
+
+Choosing Breakpoints
+
+BAD = set breakpoints specific to device platforms, like the apple products
+GOOD = look at the most used devices, and group them, and create breakpoints from those group partitions (this is the method commonly used)
+PERFECT = look at content design breaks only, add wherever they look weird. Iterative (slow to do)
+
+
+Override existing css with media queries
+
+```scss
+@media (max-width: 600px) {
+    html {
+
+    }
+    body {
+
+    }
+}
+```
+
+write a mixin for the media query
+
+
+```scss
+// MEDIA QUERY MANAGER
+/*
+0 - 600px:  Phone
+600 - 900px:        Tablet portrait
+900 - 1200px:       Tablet landscape
+[1200 - 1800px]:    Normal style
+1800px + :           Tablet portrait
+*/
+
+@mixin response-phone {
+    @media (max-width: 600px) { @content };
+}
+```
+
+@if and @content directive
+
+Look up directives
+
+Mixin of media queries
+
+Media queries are not effected by root font size setting
+
+ems are the best option
+1em = 16px
+
+```scss
+/*
+$breakpoint argument choices:
+- phone
+- tab-port
+- tab-land
+- big-desktop
+*/
+@mixin respond($breakpoint) {
+    @if $breakpoint == phone {
+        @media (max-width: 600px) {@content};
+    }
+    @if $breakpoint == tab-port {
+        @media (max-width: 900px) {@content};
+    }
+    @if $breakpoint == tab-land {
+        @media (max-width: 1200px) {@content};
+    }
+    @if $breakpoint == big-desktop {
+        @media (min-width: 1800px) {@content};
+    }
+}
+```
+
+```scss
+@mixin respond($breakpoint) {
+    @if $breakpoint == phone {
+        @media (max-width: 37.5em) {@content}; // 600px
+    }
+    @if $breakpoint == tab-port {
+        @media (max-width: 56.25em) {@content}; // 900px
+    }
+    @if $breakpoint == tab-land {
+        @media (max-width: 75em) {@content}; // 1200px
+    }
+    @if $breakpoint == big-desktop {
+        @media (min-width: 112.5em) {@content}; // 1800px
+    }
+}
+```
+
+Order matters, from high to low in terms of max-width
+
+Need the meta tag
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- actually, you need this -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1">
+
+```
+
+Google chrome media query inspector works
+
+Tab port seems to be the most used, then phone and tab-land are similar
+
+It's a very iteractive process, goign back and forth between dev tools and weaking padding, size, fontisze, margin, widths, heights, etc.
+
+You can rewrite entire css in the query selector if needed
 
 <!-- ----------- -->
 <!-- Grid Layout -->
@@ -1062,6 +1343,16 @@ element will float around the figure
 
 When working with figures, do transform and not mess with margins or padding
 
+<!-- --------------- -->
+<!-- Buttons -->
+<!-- --------------- -->
+### Images
+
+Should be as blocks
+
+background-size: 100%; covers in the X direction, not the height
+
+background-size: cover; covers in the Y direction
 
 <!-- --------------- -->
 <!-- Buttons -->
@@ -1112,6 +1403,32 @@ What you can do is hide the input, stil show the label, and create your own inpu
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
 ## Hacks
+
+<!-- --------------- -->
+<!-- Checkbox hack -->
+<!-- --------------- -->
+### Checkbox hack
+
+The emphasis is using the label as the button for interactivity, and replacing the actual input with something else that you customize
+
+Create an input and label
+
+```html
+<input type="checkbox" class="navigation__checkbox" id="navi-toggle'">
+
+<label for="navi-toggle" class="navigation__button">MENU</label>
+
+<div class="navigation__background">&nbsp;</div>
+```
+
+```scss
+&__checkbox:checked ~ &__background{
+
+}
+```
+
+Use css and neighbor selector and :checked pseudoclass to animate
+
 
 <!-- --------------- -->
 <!-- Buttons -->
@@ -1508,4 +1825,18 @@ type out lorem = blind text
  
  ## Useful Source Material
 
- https://coverr.co/
+Free Stock cover images
+- https://coverr.co/
+
+Stat counter, screen resolution sizes
+- https://gs.statcounter.com/screen-resolution-stats
+
+Sizzy
+- https://sizzy.co/
+
+It will show you your page on different devices
+
+## Image Compression with FFMPEG
+sudo add-apt-repository ppa:jonathonf/ffmpeg-4
+sudo apt update
+sudo apt install ffmpeg -y
