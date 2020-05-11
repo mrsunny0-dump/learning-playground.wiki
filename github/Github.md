@@ -21,6 +21,10 @@ Commit and push back to GitHub
 This process is a pain in the ass. I’m surprised this “gollum” wiki has any acceptance.
 > Also: **_Sidebar.md is therefore global for all pages. I would have to organize my wiki into folders, so I can define different sidebars for different pages.**
 
+Fork pull strategy
+
+https://reflectoring.io/github-fork-and-pull/
+
 ### Removing default beep
 
 https://perltech.blogspot.com/2017/11/disabling-terminal-bell-in-windows.html
