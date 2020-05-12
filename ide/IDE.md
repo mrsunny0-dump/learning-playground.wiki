@@ -19,6 +19,25 @@ Markdown Github Preview
 
 Word wrap = alt+Z (toggle)
 
+**Commands**
+
+Have vscode run bashrc when executing initial script
+
+```json
+"terminal.integrated.shellArgs.linux": ["-l"],
+```
+
+Remove current document explorer, takes too much space
+
+```json
+"explorer.openEditors.visible": 0
+```
+
+Double click to open navigation folders
+
+```json
+"workbench.list.openMode": "doubleClick"
+```
 
 ## Atom
 
