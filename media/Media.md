@@ -14,3 +14,19 @@ Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-vi
 Install imagemagick
 
 https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux
+
+### App icons
+
+appicon.co
+
+canva.com
+
+
+### Loading
+
+
+FloatUI colors - https://flatuicolors.com/
+
+### Assets for iOS
+
+https://www.appbrewery.co/p/ios-course-resources

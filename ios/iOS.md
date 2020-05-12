@@ -3,12 +3,12 @@
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
-## Programming :white_check_mark:
+## Programming 
 
 <!-- -------- -->
 <!-- Emulator -->
 <!-- -------- -->
-### Emulator :white_check_mark:
+### Emulator
 - Install emulator manager on the SKD manager
 - Install emulator using the AVD manager
 
@@ -28,6 +28,12 @@ Wirelessly
 - Windows > Devices and Netowrk
 - Connected to same WiFi connection
 - Unplug phone, and play; however, due to conditions is not entirely reliable.
+
+Granting permissions
+- Settings > General > Device Management -> approve development of team (could be from different email address)
+- Others on stack overflow suggest Profiles or Profile Management
+- Redo profile, need to remove profiles located `/Users/mrsunny/Desktop/company-repos/nx-mobile-shared-assets`
+- Also go to Windows > Devices, right click on your device, and remove any profiles located there
 
 <!-- -------------------------------------------------------- -->
 <!-- HARDWARE -->
@@ -1396,6 +1402,8 @@ iOS13 course materials: https://www.appbrewery.co/p/ios-course-resources/
 <!-- -------------------------------------------------------- -->
 ## SwiftUI
 
+cmd+click to get options to modify the element
+
 Create new views with SwiftUI, not cocoaclass
 
 - `ZStack`
@@ -1434,6 +1442,16 @@ Text("")
     .fontWeight(.heavy)
     .foregroundColor(.white)
     .padding(.horizontal)
+```
+
+To change fonts, add the .tff or font file into a font group folder, and add it to the project.
+
+Then in the plist.info, add a Fonts Provided by the Application field, and add an element with the file name to the font
+
+Then you can use the font name in the font()
+
+```swift
+.font(Font.custom("AvenirNextLTPro-Regular.otf", size: 24))
 ```
 
 ### List View
