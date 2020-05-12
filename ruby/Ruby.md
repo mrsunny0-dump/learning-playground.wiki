@@ -88,6 +88,14 @@ Setting a global
 rbenv global <version>
 ```
 
+### Gems
+
+> When you install a gem, the installation process generates local documentation. This can add a significant amount of time to each gem’s installation process, so turn off local documentation generation by creating a file called ~/.gemrc which contains a configuration setting to turn off this feature:
+
+```bash
+echo "gem: --no-document" > ~/.gemrc
+```
+
 <!-- ----------------------------------------------------------- -->
 <!-- Github -->
 <!-- ----------------------------------------------------------- -->

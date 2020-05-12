@@ -23,3 +23,10 @@ new in version 1 are the key bindings
 {"keys": ["ctrl+shift+right"], "command": {"action": "splitPane", "split": "vertical", "splitMode": "duplicate"}},
 {"keys": ["ctrl+shift+down"], "command": {"action": "splitPane", "split": "horizontal", "splitMode": "duplicate"}},
 ```
+
+### Graphic display
+
+Disable `ctrl + alt + arrow` monitor flips
+
+> Right-click on Desktop and select Graphics options > hotkeys > Disable.
+> As indicated in Windows Forums and Microsoft Answers
