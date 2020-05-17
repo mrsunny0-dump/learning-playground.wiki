@@ -1,0 +1,3 @@
+https://stackoverflow.com/questions/59259921/binding-value-from-an-observableobject
+
+For passing observed objects to binding properties in other views or models
