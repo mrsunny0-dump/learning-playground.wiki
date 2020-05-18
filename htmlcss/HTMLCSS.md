@@ -60,6 +60,11 @@ Centering boxes
 <!-- ----------------- -->
 ### Typography
 
+text-spacing
+word-spacing
+kerning
+tracking
+
 &__text {
     font-size: 1.4rem;
     margin-bottom: 4rem;

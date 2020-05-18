@@ -8,12 +8,14 @@ Use newer
 ffmpeg -i input.mp4 -vcodec libx265 -crf 30 output.mp4
 ```
 
+
 Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg
 > That answer was written in 2009. Nowadays (2020) a video format much better than H.264 is widely available, namely H.265 (better in that it compresses more for the same quality, or gives higher quality for the same size). To use it, replace the libx264 codec with libx265, and push the compression lever further by increasing the CRF value — add, say, 4 or 6, since a reasonable range for H.265 may be 24 to 30v
 
 Install imagemagick
 
 https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux
+
 
 ## Resources
 https://artgrid.io/ - free sock videos
@@ -28,6 +30,8 @@ canva.com
 ### Colors
 
 FloatUI colors - https://flatuicolors.com/
+
+Lighten and darken colors - https://www.0to255.com/
 
 ### Assets for iOS
 
@@ -204,3 +208,13 @@ Spacing and layout
 > The launch of your website is not the end of the story.
 > Now it's time to monitor your users' behavior and make some changes to your website if necessary.
 > You should also update your content regularly in order to show your users that your website is alive! For instance, a blog can > be a great way of doing that.
+
+## HTML CSS
+
+https://caniuse.com/ - shows which `supports` queries in css can work in browsers
+
+https://necolas.github.io/normalize.css/ - normalizes css renders 
+
+http://www.responsivegridsystem.com/
+
+https://ionicons.com/ - like font awesome but free
