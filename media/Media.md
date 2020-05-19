@@ -218,3 +218,5 @@ https://necolas.github.io/normalize.css/ - normalizes css renders
 http://www.responsivegridsystem.com/
 
 https://ionicons.com/ - like font awesome but free
+
+https://css-tricks.com/snippets/html/glyphs/ - glyphs for HTML markup, such as special characters

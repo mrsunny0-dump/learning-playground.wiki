@@ -261,6 +261,8 @@ A mixture of both block and inline, where the space it takes up is based on its 
 <!-- ----------------- -->
 ### Position Property
 
+Note that if you are unsure about the position types of the parents and child element, you can use width %, and set up the margin to be the remaining width percent divide by 2. This would mean that there is equal spacing on both sides of the margins
+
 All elements have static position, meaning no position really. Anything other than static is considered positioned.
 
 https://learnlayout.com/position.html
@@ -1508,6 +1510,8 @@ What you can do is hide the input, stil show the label, and create your own inpu
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
 ## Hacks
+
+Use `&nbsp;` to occupy a line even if there should be no content there 
 
 <!-- --------------- -->
 <!-- Checkbox hack -->
