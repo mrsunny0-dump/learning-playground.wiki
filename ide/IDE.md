@@ -19,6 +19,10 @@ Markdown Github Preview
 
 Word wrap = alt+Z (toggle)
 
+remove python code lense
+
+editor.codeLens
+
 **Commands**
 
 Have vscode run bashrc when executing initial script

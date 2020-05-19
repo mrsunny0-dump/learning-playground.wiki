@@ -1402,6 +1402,36 @@ iOS13 course materials: https://www.appbrewery.co/p/ios-course-resources/
 <!-- -------------------------------------------------------- -->
 ## SwiftUI
 
+### State and Binding
+
+@State = binding data from view model to view, where changing the model re-renders the view to the user (like updating a list).
+@Binding = binding data from view to view model. For example, taking input from the user and updating the underlying data models
+
+### Observed Object
+
+When an underlying database, not interacted with the user directly, is updated, and needs to notify the view controller and/or view
+
+```swift
+class FancyTimer: ObservableObject {
+    
+    @Published var value: Int = 0
+    
+    init() {
+        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { (timer) in
+            self.value += 1
+        }
+    }
+}
+```
+
+### EnvObjects
+
+Add the environemtn variable directly to the content view in the scene delegate, and all subviews can have access to it as an @EnvironmentObject, no need to continue passing @Binding and @State and $ around.
+
+Tokens, usenames, and so on
+
+### Layout
+
 cmd+click to get options to modify the element
 
 Create new views with SwiftUI, not cocoaclass
@@ -1424,6 +1454,15 @@ Create new views with SwiftUI, not cocoaclass
   - In the \<Name\>_Previews struct, create the subview to visualize and append
     `.previewLayout(.sizeThatFits)` to only see that item, rather than the entire phone
 
+### Preview Content
+
+Let's you use testing ground assets that shouldn't be deployed
+
+
+### Returning views
+
+Each view is basically a giant closure, therefore, the code needs to know which to return if there are multiple lines of code
+
 ### Images
 
 ```swift
@@ -1431,6 +1470,8 @@ Image()
     .resizable()
     .edgesIgnoringSafeArea(.all)
 ```
+
+.frame(), adjust proportions
 
 ### Text
 
@@ -1466,6 +1507,66 @@ List(posts) { post in
 }
 ```
 
+```swift
+List {
+    List(self.hikes, id: \.name) { hike in
+        Text("")
+    }
+}
+```
+
+```swift
+NavigationView {
+    List(hikes) { hike in
+        NavigationLink(destination: Text("Hiking Selected")) {
+            Row(hike: hike)                    
+        }
+    }
+.navigationBarTitle("Title")
+}
+```
+
+
+```swift
+struct HikeDetail: View {
+    
+    let hike: Hike
+    @State private var zoomed: Bool = false
+    
+    var body: some View {
+        VStack {
+            Text(hike.name)
+            Spacer()
+                .frame(height: 50)
+            Text(String(format: "%.2f", hike.miles))
+                .font(.system(size: self.zoomed ? 100 : 10))
+                .onTapGesture {
+                    withAnimation {
+                        self.zoomed.toggle()
+                    }
+            }
+        }
+    }
+}
+```
+
+
+Prototyping list of struct datatypes in list, rather than manually hard coding them in the view
+
+```swift
+extension structName {
+    static func all() -> [structName] {
+        return [
+            structName(),
+            structName(),
+            structName(),
+            structName(),
+            structName(),
+        ]
+    }
+}
+```
+
 ### Navigation View
 
 Note that this is the way to navigate between views, rather than using segues
@@ -1490,6 +1591,11 @@ NavigationView {
 .onAppear {
     self.networkManager.fetchData()
 }
+```
+
+
+```swift
+.navigationBarTitle(Text(hike.name), displayMode: .inline)
 ```
 
 ### Example
@@ -1534,6 +1640,41 @@ Create a State wrapper, rather than marking functions with mutating, especially 
 
 ```swift
 @State var Element
+```
+
+### Typography
+
+.font (.largeTitle)
+.font (.title)
+.foregrountColor
+.padding
+
+### Images
+
+.resizable()
+.aspectRatio(contentMode: .fit)
+.clipShape(<Shape>)
+.cornerRadius(#)
+
+### Preview
+
+
+```swift
+#if DEBUG
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}
+#endif
+```
+
+```swift
+// for sub views
+.previewLayout(.sizeThatFits)
+
+// for specific device simulators
+.previewDevice(PreviewDevice(rawValue: "iPhone 7"))
 ```
 
 <!-- -------------------------------------------------------- -->
@@ -1582,6 +1723,15 @@ AnyObject
 // imported from Foundation class
 NSObject
 ```
+
+<!-- ----- -->
+<!-- Sound -->
+<!-- ----- -->
+### Key path
+
+\Struct.field
+
+`\.` notation is used to access the path to a particular field of a class or struct.
 
 <!-- ----- -->
 <!-- Sound -->
@@ -1714,6 +1864,16 @@ func calling(a: A, b: B, {$0 * $1})
 // first in argument
 // note that there are no ()
 func calling{$0 * $1} 
+```
+
+**Escaping and Nonescaping closures**
+
+> An escaping closure is a closure that's called after the function it was passed to returns. In other words, it outlives the function it was passed to. A non-escaping closure is a closure that's called within the function it was passed into, i.e. before it returns
+
+```swift
+func getWeather(city: String, completion: @escaping (Weather?) -> ()) {
+    
+}
 ```
 
 ### Optionals
@@ -1995,6 +2155,31 @@ method(PARAM)
 
 override func method(relevant_param_infO) {
     // do something special to that parameter, and this function will be used in the superclass handling
+}
+```
+
+### Gridding
+
+Given an input array, section it to size, will look like
+
+```swift
+var a = [1,2,3,4,5,6]
+
+b = a.chunked(size: 2)
+
+[[1,2],
+ [3,4],
+ [5,6]
+]
+```
+
+```swift
+extension Array {
+    func chunked(int size: Int) -> [[Element]] {
+        return stride(from: 0, to: count, by: size).map {
+            Array(self[$0..<Swift.min($0 + size, count)])
+        }
+    }
 }
 ```
 
