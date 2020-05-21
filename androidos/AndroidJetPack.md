@@ -8,6 +8,20 @@ Exclusions
 
 Add folder to exclusion lists
 
+Constraint layouts, note that you need to specify the actual height to be 0
+
+```xml
+<Button
+    android:layout_width="wrap_content"
+    android:layout_height="0dp"
+    android:layout_constraintWidth_percent="0.2" />
+
+<Button
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_constraintWidth_percent="0.7" />
+```
+
 <!-- -------------------------------------------------------- -->
 <!-- Navigation -->
 <!-- -------------------------------------------------------- -->

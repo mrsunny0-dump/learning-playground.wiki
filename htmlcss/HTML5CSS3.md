@@ -4,6 +4,29 @@ Ton of resources: http://codingheroes.io/resources/
 
 ## ALWAYS CLEAR FLOATS, they being with 0 dimensions
 
+## Forms
+
+Remove focus border highlight on all elements
+
+```css
+*:focus {
+    outline: none;
+}
+```
+
+Social media design colors
+
+https://www.designpieces.com/2012/12/social-media-colours-hex-and-rgb/
+
+## CDN 
+
+https://www.jsdelivr.com/
+
+html5shiv = HTML5
+
+selectivizr = CSS3
+
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
