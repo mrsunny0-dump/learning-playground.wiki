@@ -1,3 +1,31 @@
+## Freelance
+
+https://99designs.com/ - online competitions
+
+freelancer.com
+
+odesk - upwork.com
+
+elance - also now upwork.com
+
+https://www.informal.cc/
+
+
+### Image compression
+[Optimizilla](https://imagecompressor.com/)
+
+[Imagemagick](https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux)
+
+
+Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg
+> That answer was written in 2009. Nowadays (2020) a video format much better than H.264 is widely available, namely H.265 (better in that it compresses more for the same quality, or gives higher quality for the same size). To use it, replace the libx264 codec with libx265, and push the compression lever further by increasing the CRF value — add, say, 4 or 6, since a reasonable range for H.265 may be 24 to 30v
+
+Install imagemagick
+
+
+> Reduce image size: Aim to keep images under 500 KB each (this should be doable while still maintaining the optimum width of about 1500-2000px for full-width images). ...
+> Reduce embedded content: Embedded content (like videos!) can increase page load times.
+
 
 ```bash
 ffmpeg -i input.mp4 -vcodec libx264 -crf 20 output.mp4
@@ -7,22 +35,6 @@ Use newer
 ```bash
 ffmpeg -i input.mp4 -vcodec libx265 -crf 30 output.mp4
 ```
-
-
-Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg
-> That answer was written in 2009. Nowadays (2020) a video format much better than H.264 is widely available, namely H.265 (better in that it compresses more for the same quality, or gives higher quality for the same size). To use it, replace the libx264 codec with libx265, and push the compression lever further by increasing the CRF value — add, say, 4 or 6, since a reasonable range for H.265 may be 24 to 30v
-
-Install imagemagick
-
-### Image compression
-[Optimizilla](https://imagecompressor.com/)
-
-[Imagemagick](https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux)
-
-
-> Reduce image size: Aim to keep images under 500 KB each (this should be doable while still maintaining the optimum width of about 1500-2000px for full-width images). ...
-> Reduce embedded content: Embedded content (like videos!) can increase page load times.
-
 
 Load times for websites: https://www.machmetrics.com/speed-blog/average-page-load-times-websites-2018/
 

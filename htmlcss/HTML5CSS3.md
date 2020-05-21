@@ -16,6 +16,13 @@ Image dimensions =
 
 meta **name** and **content** -> this will show up on the search engine, but not the website. Very important!!!!
 
+Check HTML validation -> https://validator.w3.org/
+
+title, heading, and links
+
+use backlinks back to the website
+
+iframes: https://www.lifewire.com/when-to-use-iframes-3468667
 
 ## List of animations for css
 
