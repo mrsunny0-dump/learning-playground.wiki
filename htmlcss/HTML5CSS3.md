@@ -2,6 +2,27 @@
 
 Ton of resources: http://codingheroes.io/resources/
 
+## Optimizations
+
+### Favicon
+
+[Real favicon generator](https://realfavicongenerator.net/) 
+
+### Performance
+
+Image dimensions = 
+
+### SEO
+
+meta **name** and **content** -> this will show up on the search engine, but not the website. Very important!!!!
+
+
+## List of animations for css
+
+https://animate.style/
+
+Use media queries to hide elements and change the visual of the navigation pane
+
 ## ALWAYS CLEAR FLOATS, they being with 0 dimensions
 
 ## Forms
@@ -25,6 +46,14 @@ https://www.jsdelivr.com/
 html5shiv = HTML5
 
 selectivizr = CSS3
+
+## Scroll navigation using JS
+
+```javascript
+window.addEventListener('scroll', function() {
+    arrowTop.hidden = (pageYOffset < document.documentElement.clientHeight);
+});
+```
 
 
 <!-- -------------------------------------------------------- -->
@@ -250,4 +279,13 @@ Can test if user have a phone that cannot hover
 ```css
 @media only screen and (max-width: 56.25em),
 only screen and (hover: none) {
+```
+
+### JS
+
+```javascript
+// also waits for images to be loaded
+$(window).on("load", function(){
+    // Handler when all assets (including images) are loaded
+});
 ```

@@ -14,7 +14,43 @@ Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-vi
 
 Install imagemagick
 
-https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux
+### Image compression
+[Optimizilla](https://imagecompressor.com/)
+
+[Imagemagick](https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux)
+
+
+> Reduce image size: Aim to keep images under 500 KB each (this should be doable while still maintaining the optimum width of about 1500-2000px for full-width images). ...
+> Reduce embedded content: Embedded content (like videos!) can increase page load times.
+
+
+Load times for websites: https://www.machmetrics.com/speed-blog/average-page-load-times-websites-2018/
+
+> According to HTTPArcive and their page weight report, the average size of a website is 1.966 Mb for desktop and 1.778 Mb for mobile at the time of writing. Google’s best practice is to be below 0.5 Mb.
+
+Webpage test: https://www.webpagetest.org/
+
+Serving static sites with caching: https://web.dev/uses-long-cache-ttl/
+
+cache busting: https://ultimatecourses.com/blog/cache-busting-jekyll-github-pages#cache-busting-assets
+
+page speed tests: https://chrishallahan.com/blog/pass-google-pagespeed-performance-test
+
+
+## JS Plugins
+
+[onepagescroll](http://peachananr.github.io/onepage-scroll/Demo/demo.html) - very useful for presentations
+
+[maplace](http://ch-ny.com/content/themes/bridge-child/js/libs/maplace.js/)
+
+[tooltipster](https://iamceege.github.io/tooltipster/)
+
+[magnific popup](https://dimsemenov.com/plugins/magnific-popup/) - image portoflio
+
+[google hosted libraries](https://developers.google.com/speed/libraries)
+
+[waypoints](http://imakewebthings.com/waypoints/) - triggers a function when scrolled (old and maybe deprecated)
+
 
 
 ## Resources
