@@ -2,6 +2,8 @@
 
 Ton of resources: http://codingheroes.io/resources/
 
+iframes and seamless attribute: seamless' Attribute for iframe's (Specifies that the iframe should look like it is a part of the containing document)
+
 ## Optimizations
 
 ### Favicon
