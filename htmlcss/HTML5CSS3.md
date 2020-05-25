@@ -2,6 +2,46 @@
 
 Ton of resources: http://codingheroes.io/resources/
 
+<!-- -------------------------------------------------------- -->
+<!-- LOADING DEVICES -->
+<!-- -------------------------------------------------------- -->
+## Flex Box
+
+### Container
+
+flex-direction: row
+
+flex-wrap: nowrap
+
+justify-content: flex-start
+
+align-items: stretch
+
+align-content: stretch - more than 1 row
+
+- space-between - puts spaces only between items, not on the first left margin and last right margin
+- space-around - equal margin on the left and right of each item, so double when they are side by side for each item
+- space-evenly - equal distance on the left and right side of each item
+
+align-items: baseline = aligns the text of each item on the same baseline, transforming the item height width to achieve this
+
+### Item
+
+align-self: auto - specific alignment for the item
+
+order: 0 - reording items for smaller screens
+
+flex-grow: 0
+
+flex-shrink: 1
+
+flex-basis: base width
+
+flex: grow, shrink, basis
+
+<!-- -------------------------------------------------------- -->
+<!-- LOADING DEVICES -->
+<!-- -------------------------------------------------------- -->
 ## ALWAYS CLEAR FLOATS, they being with 0 dimensions
 
 ## Forms
