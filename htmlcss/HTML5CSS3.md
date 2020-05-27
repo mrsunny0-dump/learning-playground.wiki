@@ -72,6 +72,10 @@ window.addEventListener('scroll', function() {
 <!-- -------------------------------------------------------- -->
 ## Flexbox
 
+Use flex grow for default items, if it just needs to take up the remaining space
+
+If you don't want to item to grow beyond what it contains, especially for hover and interactive effects, margin is good to create dead space which is not interactive
+
 ### Container
 
 Main axis ->

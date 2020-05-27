@@ -11,6 +11,16 @@ elance - also now upwork.com
 https://www.informal.cc/
 
 
+## User generator
+
+Random user generator: https://randomuser.me/
+
+## Icons
+
+iconmoon.io
+
+free icons: https://icomoon.io/app/#/select
+
 ### Image compression
 [Optimizilla](https://imagecompressor.com/)
 
