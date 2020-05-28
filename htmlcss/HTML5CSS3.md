@@ -6,6 +6,8 @@ iframes and seamless attribute:
 
 > seamless' Attribute for iframe's (Specifies that the iframe should look like it is a part of the containing document)
 
+Use `vw` as a unit for responsive layouts and margins, this allows for static placement even during responsiveness. For css grids, makes the dimensions static and not wrap
+
 ## Optimizations
 
 ### Favicon
@@ -214,6 +216,8 @@ grid-column: 2 / span 3; // span the amount, not hardcoding the actual gridline
 
 grid-column: 2 / -1; // goes all the way until the end
 
+NOTE: -1 is for only explicit grids, implicit grid cells are not seen by -1. Instead, use span # to go to that part of the implicit grid
+
 Naming gridlines: 
 
 ```css
@@ -342,6 +346,18 @@ new tracks will be created if it cannot fit, especially during mobile and respon
 
 grid-auto-rows
 grid-auto-columns
+
+**Setting up column tracks**
+
+```scss
+* {
+    grid-template-rows: 80vh min-content 40vw repeat(3, min-content);
+    grid-template-columns: 8rem repeat(8, minmax(min-content, 14rem)); // 1140px / 8 -> max pixel width to number of column tracks
+}
+```
+
+**Responsive grid cells: `grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));`**
+
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
