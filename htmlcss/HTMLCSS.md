@@ -4,6 +4,16 @@ Ton of resources: http://codingheroes.io/resources/
 
 Glitch.com : http://glitch.com/
 
+
+background size and cover images
+```css
+* {
+    background-image: linear-gradient(rgba($color-secondary, .93), rgba($color-secondary, .93)), url(../img/hero.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+```
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->

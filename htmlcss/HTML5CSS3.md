@@ -218,7 +218,9 @@ grid-column: 2 / -1; // goes all the way until the end
 
 NOTE: -1 is for only explicit grids, implicit grid cells are not seen by -1. Instead, use span # to go to that part of the implicit grid
 
-Naming gridlines: 
+**Naming gridlines**
+
+Naming is very useful for media queries, when grid tracks need to change, but the alignment does not (therefore, the names should stay the same)
 
 ```css
 grid-template-rows: [header-start] 1fr repeat(6, 1fr) [header-end] 1fr;
@@ -356,8 +358,41 @@ grid-auto-columns
 }
 ```
 
+You can use repeat for multiple tracks in the argument
+
+```scss
+* {
+    grid-template-columns: repeat(3 min-content max-content);
+}
+```
+
 **Responsive grid cells: `grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));`**
 
+### Hack
+
+Creating a logo and two side lines as a demarker
+
+```scss
+* {
+    &__seenon-text {
+        display: grid;
+        grid-template-columns: 1fr max-content 1fr;
+        grid-column-gap: 1.5rem;
+        align-items: center;
+
+        font-size: 1.6rem;
+        color: $color-grey-light-2;
+
+        &::before,
+        &::after {
+            content: "";
+            height: 1px;
+            display: block;
+            background-color: currentColor;
+        }
+    }
+}
+```
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
