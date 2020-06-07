@@ -25,6 +25,12 @@ align-content: stretch - more than 1 row
 
 align-items: baseline = aligns the text of each item on the same baseline, transforming the item height width to achieve this
 
+order - lowest order goes to the first position
+
+flex-grow - an ability to grow, and the number specifie the number of times it grows based on the others, default is 1 (normal), but 2 means double the growth of the others
+
+align-content - aligns the rows along the cross-section, the rows if the items are wrapped. Use flex-start, so you decrease the amount of space. Default is stretch
+
 ### Item
 
 align-self: auto - specific alignment for the item
