@@ -48,6 +48,40 @@ flex: grow, shrink, basis
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
+iframes and seamless attribute: 
+
+> seamless' Attribute for iframe's (Specifies that the iframe should look like it is a part of the containing document)
+
+Use `vw` as a unit for responsive layouts and margins, this allows for static placement even during responsiveness. For css grids, makes the dimensions static and not wrap
+
+## Optimizations
+
+### Favicon
+
+[Real favicon generator](https://realfavicongenerator.net/) 
+
+### Performance
+
+Image dimensions = 
+
+### SEO
+
+meta **name** and **content** -> this will show up on the search engine, but not the website. Very important!!!!
+
+Check HTML validation -> https://validator.w3.org/
+
+title, heading, and links
+
+use backlinks back to the website
+
+iframes: https://www.lifewire.com/when-to-use-iframes-3468667
+
+## List of animations for css
+
+https://animate.style/
+
+Use media queries to hide elements and change the visual of the navigation pane
+
 ## ALWAYS CLEAR FLOATS, they being with 0 dimensions
 
 ## Forms
@@ -72,11 +106,23 @@ html5shiv = HTML5
 
 selectivizr = CSS3
 
+## Scroll navigation using JS
+
+```javascript
+window.addEventListener('scroll', function() {
+    arrowTop.hidden = (pageYOffset < document.documentElement.clientHeight);
+});
+```
+
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
 ## Flexbox
+
+Use flex grow for default items, if it just needs to take up the remaining space
+
+If you don't want to item to grow beyond what it contains, especially for hover and interactive effects, margin is good to create dead space which is not interactive
 
 ### Container
 
@@ -139,7 +185,6 @@ Very useful, spaced-between will allow the children items take up the entire par
 This is a comments
 --------------------------------------------- -->
 
-
 **Note**
 
 Combinatino of flex and margin:auto is useful for flushing elements to certain edges of the parent element
@@ -157,6 +202,243 @@ writing-mode: vertical-rl;
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
 ## CSS Grid
+
+- gutter
+- track (for rows and columns)
+- gutter
+- grid lines are numbered 1+nrow and 1+ncolumn
+- grid cell
+- grid area
+
+### Container
+- grid-template - define height and width (depending on axis)
+- grid-gap
+- justify, align
+- grid-auto
+
+grid-template-rows: repeat(2, 150px);
+grid-template-columns: repeat(2, 150px) 300px;
+
+grid-template-columns: repeat(3, 1fr);
+grid-template-columns: 1fr 2fr 3fr;
+
+grid-template-columns: 50% 3fr 2fr;
+
+when using percentages, gaps are not included in the width calculation.
+
+1fr, 1 fractional unit. Fraction of the available space. 1fr will take up 1, or all of the available space
+
+### Item
+- grid row
+- grid column
+- grid area
+- justify-self
+- align-self
+- order
+
+Moving grid cells around the grid area
+
+grid-row-start: 2;
+grid-row-end: 3;
+grid-column-start: 2;
+grid-column-end: 3;
+
+or
+
+grid-row: 2 / 3;
+grid-column: 2 / 3;
+
+or 
+
+grid-row: 1 / 2;
+grid-column: 3 / 4;
+grid-area: 1 / 3 / 2 / 4;
+
+If items span more than the original template grid defined, you create implicit grids
+
+Use z-index if grids are overlapped, such as image galleries
+
+grid-column: 2 / span 3; // span the amount, not hardcoding the actual gridline
+
+grid-column: 2 / -1; // goes all the way until the end
+
+NOTE: -1 is for only explicit grids, implicit grid cells are not seen by -1. Instead, use span # to go to that part of the implicit grid
+
+**Naming gridlines**
+
+Naming is very useful for media queries, when grid tracks need to change, but the alignment does not (therefore, the names should stay the same)
+
+```css
+grid-template-rows: [header-start] 1fr repeat(6, 1fr) [header-end] 1fr;
+grid-template-columns: [box-start second-name] 1fr repeat(2, 3fr) 18%;
+```
+
+reference these names as is 
+
+grid-column: box-start / -1;
+
+Naming repeated gridlines
+
+```css
+grid-template-columns: [box-start] 1fr repeat(2, [col-start] 1fr [col-end]) 18%;
+```
+
+This creates a name set, and note that gridlines are n + 1, so there is a gridline before and after the grid cell (what repeat is making)
+
+How they are named are with number sets, note that they are referenced with a number and spaced
+
+```css
+grid-column: col-start 1 / col-end 3
+```
+
+Naming gridlines by the entire area
+
+You can name entire grid areas
+
+```css
+* {
+grid-template-areas: "head head head head"
+                     "box box box side"
+                     "box box box side"
+                     "main main main side"
+                     "main main main side"
+                     "main main main side"
+                     "main main main side"
+                     "foot foot foot foot"
+
+}
+```
+
+Call them by specifying the area with the name
+
+```css
+item {
+    grid-area: head;
+}
+```
+
+This will take up the entire row
+
+You can have empty cells by placing a cell with a `.`
+
+
+**Explicit versus Implicit**
+
+Implicit grids, grids not already specifided in the template, are created and can still be manipulated
+
+grid-auto-rows: 80px;
+
+Change flow, using
+
+grid-auto-flow: column;
+
+**Alignment**
+
+flex-box like alignments work
+
+default is set to stretch
+
+align-items - vertically centered in a row
+
+justify-item
+
+justify-content
+
+align-self: start;
+
+justify-self: start;
+
+**Alignent of entire cell areas**
+
+align-content: center;
+
+justify-content: space-evenly;
+
+These directions are always consistent, even if the grid flow changes from row to column. Align is always vertically, and justify is always horizontally
+
+```css
+* {
+    grid-auto-flow: row dense;
+}
+```
+
+Use dense if there are holes in the grid, if some cells are pushing some out. Use dense in the grid-auto-flow property
+
+**Content adjustment**
+grid-template-columns: max-content -> as wide as the content it has to be, tries not to make any linebreaks
+
+min-content takes the largest width that is needed before it overflows, allows line breaks
+
+Use minmax() function, and the track will always be within those two values
+
+```css
+* {
+    grid-template-rows: repeat(2, minmax(150px, min-content));
+}
+```
+
+**Autofill**
+
+Auto-fill, selects the number of cells to fit the specified width
+
+grid-template-columns: repeat(auto-fill, 100px);
+
+This will not work with 1fr, since it will stretch/grow to fit the container. 
+
+auto-fit will fit the grid to the amount of elements, however, if there are any remaining implicit cells, the grid cells and gridlines will collapse. However, the numbers still do exists
+
+Use min-max to fill the entire grid
+
+grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); this will stretch and for the container.
+new tracks will be created if it cannot fit, especially during mobile and responsive designs. If this is the case, make sure you take care of the implicit cells that are being created. Specifically
+
+grid-auto-rows
+grid-auto-columns
+
+**Setting up column tracks**
+
+```scss
+* {
+    grid-template-rows: 80vh min-content 40vw repeat(3, min-content);
+    grid-template-columns: 8rem repeat(8, minmax(min-content, 14rem)); // 1140px / 8 -> max pixel width to number of column tracks
+}
+```
+
+You can use repeat for multiple tracks in the argument
+
+```scss
+* {
+    grid-template-columns: repeat(3 min-content max-content);
+}
+```
+
+**Responsive grid cells: `grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));`**
+
+### Hack
+
+Creating a logo and two side lines as a demarker
+
+```scss
+* {
+    &__seenon-text {
+        display: grid;
+        grid-template-columns: 1fr max-content 1fr;
+        grid-column-gap: 1.5rem;
+        align-items: center;
+
+        font-size: 1.6rem;
+        color: $color-grey-light-2;
+
+        &::before,
+        &::after {
+            content: "";
+            height: 1px;
+            display: block;
+            background-color: currentColor;
+        }
+    }
+}
+```
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
@@ -296,4 +578,13 @@ Can test if user have a phone that cannot hover
 ```css
 @media only screen and (max-width: 56.25em),
 only screen and (hover: none) {
+```
+
+### JS
+
+```javascript
+// also waits for images to be loaded
+$(window).on("load", function(){
+    // Handler when all assets (including images) are loaded
+});
 ```

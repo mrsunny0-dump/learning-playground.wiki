@@ -4,6 +4,16 @@ Ton of resources: http://codingheroes.io/resources/
 
 Glitch.com : http://glitch.com/
 
+
+background size and cover images
+```css
+* {
+    background-image: linear-gradient(rgba($color-secondary, .93), rgba($color-secondary, .93)), url(../img/hero.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+```
+
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
 <!-- -------------------------------------------------------- -->
@@ -657,8 +667,31 @@ Can select
 [class^="col-"] {
    
 }
-
 ```
+
+<!-- ----------------- -->
+<!-- CSS Variables -->
+<!-- ----------------- -->
+### CSS Variables
+
+Constant properties
+
+Need to be defined in a block
+
+Can also contain arguments for resuse
+
+```css 
+:root {
+    --color-primary: #eb2f64;
+    --shadow-dark: 0 2rem 6rem rgba(0, 0, 0, 0.3);
+}
+
+t {
+    background-image: linear-gradient(to right bottom, var(--color-primary-light), var(--color-primary-dark), 0.2);
+}
+```
+
+For svg icons, use fill
 
 <!-- -------------------------------------------------------- -->
 <!-- LOADING DEVICES -->
@@ -765,6 +798,15 @@ In the area that you want it
 
 ```scss
 @extend %btn-placeholder
+```
+
+for example
+
+```scss
+&::-webkit-input-placeholder {
+    font-weight: 100;
+    color: var(--color-grey-light-4);
+}
 ```
 
 <!-- --------------- -->
@@ -1263,6 +1305,8 @@ https://css-tricks.com/snippets/html/glyphs/
 
 - &rarr;
 
+css needs iso numbers like `\201c`, rather than the glyph symbol is html which uses `&ldquo`
+
 <!-- --------------- -->
 <!-- Color Functions -->
 <!-- --------------- -->
@@ -1654,7 +1698,7 @@ If absolute has embedded elements, use the text-align
     margin-top: -50%; 
     margin-left: -50%; 
 }
-
+```
 
 
 <!-- --------------- -->
@@ -1712,6 +1756,9 @@ If making an array of elements with spacing, no spacing on the last trailing ele
 <!-- --------------- -->
 <!-- Color Functions -->
 <!-- --------------- -->
+
+Use current color: currentColor to inherit the color from the parent and put it as an attribute for something else
+
 ### Gradients
 
 **solid gradient**

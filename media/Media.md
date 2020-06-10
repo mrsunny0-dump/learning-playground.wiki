@@ -1,3 +1,41 @@
+## Freelance
+
+https://99designs.com/ - online competitions
+
+freelancer.com
+
+odesk - upwork.com
+
+elance - also now upwork.com
+
+https://www.informal.cc/
+
+
+## User generator
+
+Random user generator: https://randomuser.me/
+
+## Icons
+
+iconmoon.io
+
+free icons: https://icomoon.io/app/#/select
+
+### Image compression
+[Optimizilla](https://imagecompressor.com/)
+
+[Imagemagick](https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux)
+
+
+Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg
+> That answer was written in 2009. Nowadays (2020) a video format much better than H.264 is widely available, namely H.265 (better in that it compresses more for the same quality, or gives higher quality for the same size). To use it, replace the libx264 codec with libx265, and push the compression lever further by increasing the CRF value — add, say, 4 or 6, since a reasonable range for H.265 may be 24 to 30v
+
+Install imagemagick
+
+
+> Reduce image size: Aim to keep images under 500 KB each (this should be doable while still maintaining the optimum width of about 1500-2000px for full-width images). ...
+> Reduce embedded content: Embedded content (like videos!) can increase page load times.
+
 
 ```bash
 ffmpeg -i input.mp4 -vcodec libx264 -crf 20 output.mp4
@@ -8,13 +46,33 @@ Use newer
 ffmpeg -i input.mp4 -vcodec libx265 -crf 30 output.mp4
 ```
 
+Load times for websites: https://www.machmetrics.com/speed-blog/average-page-load-times-websites-2018/
 
-Taken from: https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg
-> That answer was written in 2009. Nowadays (2020) a video format much better than H.264 is widely available, namely H.265 (better in that it compresses more for the same quality, or gives higher quality for the same size). To use it, replace the libx264 codec with libx265, and push the compression lever further by increasing the CRF value — add, say, 4 or 6, since a reasonable range for H.265 may be 24 to 30v
+> According to HTTPArcive and their page weight report, the average size of a website is 1.966 Mb for desktop and 1.778 Mb for mobile at the time of writing. Google’s best practice is to be below 0.5 Mb.
 
-Install imagemagick
+Webpage test: https://www.webpagetest.org/
 
-https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux
+Serving static sites with caching: https://web.dev/uses-long-cache-ttl/
+
+cache busting: https://ultimatecourses.com/blog/cache-busting-jekyll-github-pages#cache-busting-assets
+
+page speed tests: https://chrishallahan.com/blog/pass-google-pagespeed-performance-test
+
+
+## JS Plugins
+
+[onepagescroll](http://peachananr.github.io/onepage-scroll/Demo/demo.html) - very useful for presentations
+
+[maplace](http://ch-ny.com/content/themes/bridge-child/js/libs/maplace.js/)
+
+[tooltipster](https://iamceege.github.io/tooltipster/)
+
+[magnific popup](https://dimsemenov.com/plugins/magnific-popup/) - image portoflio
+
+[google hosted libraries](https://developers.google.com/speed/libraries)
+
+[waypoints](http://imakewebthings.com/waypoints/) - triggers a function when scrolled (old and maybe deprecated)
+
 
 
 ## Resources
