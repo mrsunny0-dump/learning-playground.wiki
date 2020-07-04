@@ -27,6 +27,18 @@ Removing all staged files (this may be helpful for beginning to use sparse-check
 git checkout --
 ```
 
+### Case sensitivitiy
+https://www.hanselman.com/blog/GitIsCasesensitiveAndYourFilesystemMayNotBeWeirdFolderMergingOnWindows.aspx
+
+```bash
+git config --global core.ignorecase true
+
+# two step process to change case sensitivity
+git mv foo foo2
+git mv foo2 FOO
+git commit -m "changed case of dir"
+```
+
 ### Learning
 https://learngitbranching.js.org/
 
