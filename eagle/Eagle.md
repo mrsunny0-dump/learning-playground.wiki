@@ -2,6 +2,22 @@
 
 Learn: https://kitflix.com/
 
+## SnapEDA and managed libraries
+
+1. Search through snapEDA at https://snapeda.com/ 
+2. Download the footprint and part, comes in as a `.lbr`
+3. Also download the `.step` file in the 3D model tab
+4. Have Eagle access the directory where the downloaded `.lbr` is, 
+   1. Go to Options > Libraries > Browse > add path
+5. Open the Managed Library you can to add it to, make sure the green indicator is on next to the panel
+6. Click the downloaded `.lbr` file and expand it, copy the part to the opened Managed Library
+7. For the 3D model
+   1. Click on the default 3D model created in the library manager
+   2. Right click > View on Web > Edit > Import .step file
+   3. Rearrange and adjust placement
+   4. Save and update the model
+8. Update the library as a new version with this change
+
 ## Search Tools
 M02 - two pin connector
 0.1 in or 10 mil
@@ -18,7 +34,6 @@ rcl - basic passive components
 
 \*crystalpth\* (package through hole)
 
-<<<<<<< HEAD
 M0X - connector pins with number
 
 AVR ISP header
@@ -37,12 +52,10 @@ Eagle already has a reference library - "Ref-packages.lib"
 
 
 ### Online (Managed) libraries
-=======
 Adafruit USBMINIB - USB connector
 FT232 - simple USB TTL to RS232 Protocol (Rx/Tx) communication
 
 ### Online libraries
->>>>>>> 0c236c264f1140ccb14f68acca8d0ba17d7b0c11
 Library > Library Manager
 Must do this in the schematic layout for accessing online libraries
 
@@ -71,7 +84,6 @@ https://www.snapeda.com/
 
 wire = layer 20, draw a dimension
 
-<<<<<<< HEAD
 ### Fonts
 
 Name: Size = 0.8128, Ratio = 18%
@@ -137,7 +149,6 @@ DISPLAY -tNames -bNames Bottom bPlace bOrigins bDocu Dimension Top tPlace tOrigi
 Use ctrl to find minimum distance between pads
 
 Use space or middle click to create via
-=======
 Layer 29/30 - Solder mask aka tStop, this area is where the laque cannot go, because solder needs to be plced here
 
 Layer 31/32 - Cream, aka tCream. This area is used to create stensils and areas where to actually place solder for pick-and-place. Make sure this area is smaller than the soldermask  
@@ -196,4 +207,3 @@ Likewise, you can export a partlist `File > Export > Partslist`
 
 Save money: https://www.autodesk.com/products/eagle/blog/10-tips-save-money-pcb-manufacturing/
 
->>>>>>> 0c236c264f1140ccb14f68acca8d0ba17d7b0c11
