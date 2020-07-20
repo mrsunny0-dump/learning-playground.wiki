@@ -2,6 +2,16 @@
 
 Learn: https://kitflix.com/
 
+Octoparts Common Parts Library - https://octopart.com/common-parts-library
+
+Top ten list for part libraries - https://www.electronics-lab.com/top-10-websites-to-find-footprints-for-your-next-pcb-project/
+
+**Octoparts** - https://octopart.com/common-parts-library
+
+**Ultra Librarian** - https://www.ultralibrarian.com/
+
+**SnapEDA** - https://www.snapeda.com/
+
 ## SnapEDA and managed libraries
 
 1. Search through snapEDA at https://snapeda.com/ 
@@ -17,6 +27,18 @@ Learn: https://kitflix.com/
    3. Rearrange and adjust placement
    4. Save and update the model
 8. Update the library as a new version with this change
+
+Updating 3D packages and versioning
+
+When copying component from one library to the other, in the case of using EDA
+1. Save and `Create New Version` of the library to notify the server that this package has been added
+2. This will create a blanket 3D model for the newly added package, right click and select `view on web`.
+3. On the web, it will show a popup with a button option allowing you to edit
+4. On the edit section, upload the step file for the package
+5. Create new version of this 3D model package
+6. You may have to wait awhile, or just quite the web application to notify the server that this 3D model package has been updated
+7. On the local package in your library, you will now see a refresh icon next to the model, update the model
+8. Create a new version of the library and push it to the server again (redundant, I know, but it works this way).
 
 ## Search Tools
 M02 - two pin connector
