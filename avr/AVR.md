@@ -92,3 +92,7 @@ Interrupt Vector Table - a collection of vectors to use for interrupts
 BOOTRST fuse
 - 1 unprogrammed 
 - 0 programmed
+
+# References
+
+https://bohobiom.com/ - great links to learning embedded programming
