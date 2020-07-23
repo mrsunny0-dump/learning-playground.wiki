@@ -12,6 +12,8 @@ This has a code limit
 
 Packs installer - package management
 
+Install devices using `_DRF` in the packs, or expand this option and install the latest one.
+
 **Cube**
 
 You need oracle JRE x64 bit, you must login to get the download
