@@ -65,3 +65,13 @@ let mainLoop = function() {
     requestAnimationFrame(mainLoop);
 };
 ```
+
+## Object manipulation
+```javascript
+cube.position.x += 0.001
+cube.position.y += 0.001
+cube.position.z += 0.001
+cube.rotation.x += 0.01
+cube.rotation.y += 0.01
+cube.rotation.z += 0.01
+```
