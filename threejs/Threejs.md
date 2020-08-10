@@ -66,6 +66,10 @@ let mainLoop = function() {
 };
 ```
 
+**NOTE**
+
+The loop is updated everyday 50-60 ms, or 20 frames per second
+
 ## Object manipulation
 ```javascript
 cube.position.x += 0.001
@@ -75,3 +79,7 @@ cube.rotation.x += 0.01
 cube.rotation.y += 0.01
 cube.rotation.z += 0.01
 ```
+
+## Dimensions
+
+Units are abstract, but relative to each other
