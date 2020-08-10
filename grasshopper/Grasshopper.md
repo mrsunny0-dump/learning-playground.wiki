@@ -53,6 +53,8 @@ Domain and Range
 
 Right-click containing component and manage collection to move collection around
 
+Point list component
+
 ### Wires
 
 ![](https://storage.ning.com/topology/rest/1.0/file/get/2768597644?profile=RESIZE_480x480)
@@ -86,6 +88,26 @@ Perpindicular frame
 Vector display
 - Needs an anchor (plane)
 - Tangent plane (3 coordinates)
+
+### 3D 
+
+Surfaces can have curved lines
+
+Meshes cannot have curved lines
+
+Go from polysurface -> Mesh for rendering
+
+Do not go from mesh to polysurface, this is much harder
+
+Surfaces and Polysurfaces are BREPSs, *boundary representations*
+
+`ctrl + M` = preview mesh edges 
+
+use container `geometry` to select all types of objects
+
+Bounding box, and union box option if right-click. Great to see volume of shared objects
+
+- loft and loft options components
 
 ## Hotkeys
 
