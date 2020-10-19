@@ -1,6 +1,24 @@
 # AVR
 
-## GPIO
+## References
+
+https://bohobiom.com/ - great links to learning embedded programming
+
+![](https://images.prismic.io/circuito/8e3a980f0f964cc539b4cbbba2654bb660db6f52_arduino-uno-pinout-diagram.png?auto=compress,format)
+
+bit, nibble (4 bits), byte (8 bits, 2 nibbles)
+
+https://www.nongnu.org/avr-libc/ -> great resource for C libraries for AVR
+
+Read the user manual - nongnu.org/avr-libc/user-manual/pages.html
+
+And check out the library references - https://www.nongnu.org/avr-libc/user-manual/modules.html
+
+## Fuses
+
+## Peripherals
+
+### GPIO
 
 General purpose input and output
 
@@ -10,12 +28,15 @@ ATMEGA328P
 - PORTD (8)
 - 23 GPIO pins in total
 
+- PC = analog
+- PD = digital
+- PB = digital + I2C + ISP
+
 High sink and source capability (40mA)
 
 - PC6 = RESET
 - PB6 = XTAL1
 - PB7 = XTAL2
-
 
 Names
 
@@ -37,8 +58,6 @@ CLI
 
 PUD - disables pull-up resistors
 
-
-
 ```c
 // NOTE, since the architecture is 8-bit
 // every byte of 1 is written as b00000001
@@ -51,7 +70,12 @@ PORTB &= ~(1 << i); // clearing the bit
 PORTB ^= (1 << i); // toggle the bit
 ```
 
-## USART
+```c
+// check for pin up or down
+(PIND & (1<<INPUTPIN))
+```
+
+### USART
 
 ```c
 #include <avr/io.h>
@@ -76,14 +100,23 @@ void initUSART(void) {
 
 ```
 
-## EEPROM
+### Interrupts
 
-## Interrupts
+ISR - special block of code for interrupts
+
+**Internal interrupt**
+- Timer, counter
+- ADC
+- UART
+- I2C
+
+**External interrupt**
+- INT0
+- INT1
+- RESET Pins
 
 SEI - set interrupt pin (global)
 CLI - clear interrupt pin (global)
-
-ISR - special block of code for interrupts
 
 Interrupt Vector - which interrupt to use, 4 bytes.
 
@@ -93,6 +126,132 @@ BOOTRST fuse
 - 1 unprogrammed 
 - 0 programmed
 
-# References
+### Timers
 
-https://bohobiom.com/ - great links to learning embedded programming
+Timer0 - 8 bit timer
+
+Timer1 - 16 bit timer
+
+Timer2 - 8 bit timer
+
+Frequency of the clock -> Timer1
+
+Timer1 - TCNT1
+
+TCCR1A and TCCR1B + PRESCALER CLK-> Control logic -> TCNT1 register - which counts the timer. Timer counter control register 1A and 1B
+
+For example, take the 16MHz timer, prescale it and slow down the frequency, or increase the frequency
+
+Take advantage of timer overflow -> read from TCCR1A register to see if it overflowed
+
+```c
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+
+#define LEDPIN PORTD7
+
+// delay
+/**
+ * period of a clock is 1/F_CPU = 1/16M = 0.0625 micro seconds
+ * if we want 1 second, we need to find how many periods that is
+ * 1 second / 0.0625 micro seconds / period = 16M period counts per second
+ * however, the clock can only hold 65535 values
+ * this means, to contain 16M periods within one second and fit that into 2^16 - 1 bit resolution, prescale by 244.144 ...
+ * alternatively, estimate by prescaling by 256 or 2^8.
+ * TCCR1B, change CS10, CS11, and CS12 prescale bits
+ * CS12, CS11, CS10 = 101 = 1024 divider
+ * 16M / 1024 prescaler = 15625, this is the number you want to monitor, make sure its a hole number or there is drift
+*/ 
+
+void setup() {
+	DDRD |= (1<<LEDPIN);
+	TCCR1B |= (1<<CS10) | (1<<CS12); //-> divider by 1024
+}
+
+int main(void)
+{
+	setup(); 
+	
+    while (1) 
+    {
+		if(TCNT1 > 15625)
+		{
+			PORTD ^= (1<<LEDPIN);
+			TCNT1 = 0; // reset and count again
+		}
+    }
+}
+```
+
+**User overflows (non-interrupt)**
+```c
+void T1delay()
+{
+	TCCR1B |= (1<<CS10) | (1<<CS12); // pre-scale to 1024, look up datasheet for TCCR1B register
+	
+	// 15625 counts for 1 second, given 16 MHz and 65535 TCNT1 register holder
+	// set prevalue, and wait for overflows
+	TCNT1 = 65535 - 15625; // start count from 49910
+	
+	// require interrupt flag for overflow checking
+	// TIFR1 has a TOV (overflow) bit
+	while( (TIFR1 & (1<<TOV1)) == 0) {
+		// wait
+	}
+	
+	// reset timer
+	TCNT1 = 0;
+	
+	// per the datasheet, this needs to be redefined, because it gets cleared during overflow, and needs to be manually changed
+	TIFR1 = (1<<TOV1);
+}
+```
+
+Use of timer interrupts
+- measure incoming signal, equally spaced interval
+- calculate time between two events
+- sending signal of a specific frequency
+- periodically check incoming data
+
+**OCR1A/B** - generates interrupt after number of clock ticks written to it
+
+**TIMSK1** - timer int mask register, sets up the bits, **TIFR** - timer int flag register
+
+```c
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <avr/interrupt.h>
+
+void setup() {
+	sei(); // turn on global interrupt
+	DDRD |= (1<<PORTD7);
+	TCCR1B |= (1<<CS10) | (1<<CS12); // 1024 pre-scale value = 15625 cycles per 1 second
+	TCCR1B |= (1<<WGM12); // wave form generation mode, CTC mode, clear timer on compare (alternatively from PWM)
+	// check wave form generation mode bit description
+	// then go under timer counter mode operation
+	
+	// use which control registers are valid
+	// this will configure timer1 for a flag
+	TIMSK1 |= (1<<OCIE1A);
+	OCR1A = 15625; // constantly comparing against TCNT1. This is the number value that will be compared, you can have also a OCR1B to compare, which can be another interrupt vector
+}
+
+int main(void)
+{
+	setup();
+	
+    while (1) 
+    {
+    }
+}
+
+// special block of interrupt vector routine
+ISR(TIMER1_COMPA_vect) 
+{
+	PORTD ^= (1<<PORTD7);
+}
+```
+
+### EEPROM
