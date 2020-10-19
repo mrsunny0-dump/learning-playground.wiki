@@ -104,6 +104,8 @@ void initUSART(void) {
 
 ISR - special block of code for interrupts
 
+references - https://sites.google.com/site/qeewiki/books/avr-guide/external-interrupts-on-the-atmega328
+
 **Internal interrupt**
 - Timer, counter
 - ADC
@@ -133,6 +135,10 @@ Timer0 - 8 bit timer
 Timer1 - 16 bit timer
 
 Timer2 - 8 bit timer
+
+Note that each timer can only be in one mode, dictated by the WGM bits. It can be either normal, phase / fast PWM, CTC, and reserved (nothing)
+
+Also, COM0A1 -> compare output mode fast PWM, further declares non-inverting. Non-inverting is typical
 
 Frequency of the clock -> Timer1
 
@@ -251,6 +257,63 @@ int main(void)
 ISR(TIMER1_COMPA_vect) 
 {
 	PORTD ^= (1<<PORTD7);
+}
+```
+
+### PWM 
+
+Fast PWM mode - Single slope waveform generation
+
+Phase Correct - Double slope waveform generation
+
+PWN Pins - PD6 PD5 PB1 PB2 PB3 PD3 (6, 5, 9, 10, 11, 3, Arduino pins)
+
+Timer output - OC0A, OC0B, OC1A, OC1B, OC2A, OC2B -> changes these numbers to cut off the TCNT0 during comparison. Increasing OC values, increase the width of the PWM.
+
+Need to work with a timer, TCNT, and if comparing, against OCR (output compare register)
+
+Note, Timer0 is good for PWM, and Timer1 is good for normal CTC timer execution. Timer2 (8-bit) could be good for another PWM.
+
+**Fast PWM mode**
+
+![](https://lh3.googleusercontent.com/proxy/heLlY8jdONH6j0B4sIGAtNePng_w0_E3Gd3gaJvOQqcAC_U7cbwgjvxa5GRzij6Dhl0JFrqAu2nBZU3F43t2kl8Tn21zxeLUtGjkn5jLGPflr_8cOwH_QTIJcs2N)
+
+**Phase Correct mode**
+
+![](https://lh3.googleusercontent.com/proxy/IhS5I__C0aoyVfmUF9Ic2rOnS7OMNlzMBJDmKks28JZG8lV2pkaiC_fGvxWbWeFirlp6c2vNUG6w9bGlD5IsgmYNoKsnyE-RoXvkJ7Nuvd2kwLSLlR8OZTJL3fj0)
+
+Inverting mode, and non-inverting mode
+
+```c
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <util/delay.h>
+
+
+uint8_t brightness = 0;
+
+void setup() {
+	DDRD |= (1<<PORTD6);
+	TCCR0A |= (1<<WGM00) | (1<<WGM01); // timer0 and fast PWM mode
+	TCCR0A |= (1<<COM0A1);
+	TCCR0B |= (1<<CS00); // do not prescale the clock
+}
+
+int main(void)
+{
+	setup();
+    while (1) 
+    {
+		for (brightness=0; brightness<255; brightness++) {
+			OCR0A = brightness; // sets the max PWM width, during compares
+			_delay_ms(10);
+		}
+		for (brightness=255; brightness>0; brightness--) {
+			OCR0A = brightness;
+			_delay_ms(10);
+		}
+    }
 }
 ```
 
