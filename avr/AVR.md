@@ -14,7 +14,23 @@ Read the user manual - nongnu.org/avr-libc/user-manual/pages.html
 
 And check out the library references - https://www.nongnu.org/avr-libc/user-manual/modules.html
 
+Download putty - https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+
 ## Fuses
+
+## Bit manipulation
+
+https://www.nongnu.org/avr-libc/user-manual/group__avr__sfr.html
+
+```c
+
+#define _BV	(	 	bit	)	   (1 << (bit))
+
+#define cbi(sfr, bit) (!(_SFR_BYTE(sfr) &= _BV(bit)))
+
+#define sbi(sfr, bit) (_SFR_BYTE(sfr) |= _BV(bit))
+
+```
 
 ## Peripherals
 
@@ -97,8 +113,92 @@ void initUSART(void) {
     UCSR0C = (1 << UCSZ01) | (1 << UCSZ00); // traditional 8 bits and 1 stop bit
 
 }
-
 ```
+
+```c
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <util/delay.h>
+
+void setup() {
+	UBRR0L = 103; // check 24.11, examples of baud rate settings, table does the math for you
+	UCSR0B = (1<<TXEN0); // set status of bit
+	UCSR0C = (1<<UCSZ00) | (1<<UCSZ01); // 1 bit of data per transfer 24.12.3
+}
+
+int main(void)
+{
+	setup();
+    while (1) 
+    {
+		while(!(UCSR0A & (1<<UDRE0)));
+		UDR0 = 'A';
+		_delay_ms(1000);
+    }
+}
+```
+
+With interrupts on receive
+
+```c
+#define F_CPU 16000000UL
+
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <util/delay.h>
+
+char receiveChar();
+void sendChar(char d);
+void sendString(char* d);
+
+void setup() {
+	UBRR0L = 103; // check 24.11, examples of baud rate settings, table does the math for you
+	UCSR0B |= (1<<TXEN0); // set status of bit
+	UCSR0B |= (1<<RXEN0); // receive enable bit
+	UCSR0C |= (1<<UCSZ00) | (1<<UCSZ01); // 1 bit of data per transfer 24.12.3
+	
+	// enabling interrupt
+	UCSR0B |= (1 << RXCIE0); // Enable the USART receive Complete interrupt (USART_RXC)
+}
+
+int main(void)
+{
+	setup();
+	char value;
+	sei();
+	
+    while (1) 
+    {
+		_delay_ms(1000);
+		sendString("HELLO WORLD");
+		sendChar('\n');
+    }
+}
+
+void sendChar(char data) {
+	while(!(UCSR0A & (1<<UDRE0)));
+	UDR0 = data;
+}
+
+void sendString(char* data) {
+	while(*data) {
+		sendChar(*data); // access content of pointer
+		data++; // access next character in memory
+	}
+}
+
+char receiveChar() {
+	while(!(UCSR0A & (1<<RXC0))); // ready to accept a bit
+	return UDR0; // note, it's the same bit that can be sent
+}
+
+// interrupt receive byte
+ISR(USART_RX_vect) {
+	sendChar(UDR0);
+}
+```
+
 
 ### Interrupts
 
@@ -282,7 +382,23 @@ Note, Timer0 is good for PWM, and Timer1 is good for normal CTC timer execution.
 
 ![](https://lh3.googleusercontent.com/proxy/IhS5I__C0aoyVfmUF9Ic2rOnS7OMNlzMBJDmKks28JZG8lV2pkaiC_fGvxWbWeFirlp6c2vNUG6w9bGlD5IsgmYNoKsnyE-RoXvkJ7Nuvd2kwLSLlR8OZTJL3fj0)
 
-Inverting mode, and non-inverting mode
+**Inverting and non-inverting modes**
+> Inverted mode is where the pulse happens at the end of the period. Non-Inverted mode is where the pulse happens at the beginning of the period. <br>
+> In inverted mode, the signal will jump up to 5v (creating the start of the pulse) when the timer/counter hits the OCR1A (Output Compare Register) value. In non-inverted mode, the signal starts at 5v and jumps down to 0v when the timer/counter hits the OCR1A value. <br>
+> To set the output mode to inverted mode, the COM1A1 and COM1A0 bits are set. To set the output mode to non-inverted mode, the COM1A1 bit is set, but the COM1A0 is not set. <br>
+> Inverting mode, and non-inverting mode
+
+```c
+// quick setup
+void enablePWM() {
+	TCCR0A |= (1<<WGM00) | (1<<WGM01); // enable timer0, in fast PWM mode
+	TCCR0A |= (1<<COM0A1); // counter in non-inverting mode, this sets the comparison, output compare
+	TCCR0B |= (1<<CS00); // pre-scalers, none
+}
+
+// ... set PWM compare
+OCR0A = brightness; // where brightness is a 8 bit value
+```
 
 ```c
 #define F_CPU 16000000UL
